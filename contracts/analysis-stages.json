@@ -1,0 +1,26 @@
+[
+  {
+    "id": "loaded",
+    "label": "Local file read"
+  },
+  {
+    "id": "importer",
+    "label": "Local DNA importer ready"
+  },
+  {
+    "id": "prepared",
+    "label": "Markers validated and prepared"
+  },
+  {
+    "id": "plink",
+    "label": "PLINK 2 ROH completed"
+  },
+  {
+    "id": "report",
+    "label": "Statistics calculated"
+  },
+  {
+    "id": "complete",
+    "label": "Report ready"
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "name": "dna-roh",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "author": "Adam Ross",
+  "description": "Single-sample runs-of-homozygosity (ROH) shared ancestry analysis using PLINK 2 WebAssembly locally in the browser",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myancestry/dna.git"
+  },
+  "bugs": {
+    "url": "https://github.com/myancestry/dna/issues"
+  },
+  "scripts": {
+    "dev": "node scripts/build.ts dev",
+    "dev:ui": "vite",
+    "preview": "vite preview",
+    "build": "node scripts/build.ts production",
+    "build:backend": "node scripts/build.ts rust",
+    "build:frontend": "vite build",
+    "build:reports": "node scripts/build-reports.ts",
+    "stage:plink": "node scripts/stage-plink.ts",
+    "clean": "node scripts/clean.ts",
+    "format": "node scripts/quality.ts --write",
+    "lint": "node scripts/quality.ts",
+    "check": "svelte-check --workspace . --tsconfig ./tsconfig.json --fail-on-warnings",
+    "check:engine": "svelte-check --workspace . --tsconfig ./tsconfig.engine.json",
+    "test": "node scripts/test.ts",
+    "test:unit": "npm run test:tools -- \"tests/frontend/*.test.ts\"",
+    "test:tools": "node --test tests/tooling.test.ts tests/coverage/*.test.ts tests/backend/stage-plink.test.ts",
+    "test:backend": "npm run coverage:backend && npm run test:wasm",
+    "test:rust": "cargo test --locked --workspace",
+    "test:wasm": "npm run build:backend && node --test tests/backend/codec.test.ts",
+    "test:frontend": "npm run coverage:frontend",
+    "test:ui": "npm run build:reports && cross-env MYDNA_SUITE=both npm run coverage:ui",
+    "test:reports": "npm run build:reports && cross-env MYDNA_SUITE=viewer playwright test",
+    "test:release": "npm run test:engine && npm run test:browser",
+    "test:browser": "cross-env MYDNA_SUITE=release playwright test",
+    "test:engine": "node tests/backend/verify-engine.ts",
+    "test:parity": "node tests/backend/verify-engine.ts --require-native",
+    "coverage:backend": "node tests/coverage/rust.ts",
+    "coverage:frontend": "npm run build:backend && npm run coverage:ui",
+    "coverage:ui": "node tests/coverage/build.ts && node --test .cache/coverage/unit/suite.js && playwright test && node tests/coverage/report.ts",
+    "verify": "npm run lint && npm run test",
+    "verify:fix": "npm run format && npm run test"
+  },
+  "dependencies": {
+    "svelte": "^5.61.0",
+    "valibot": "^1.6.0",
+    "plink-wasm": "https://github.com/myancestry/plink-wasm/releases/download/v1/plink-wasm-1.0.0.tgz"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "^1.66.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/istanbul-lib-coverage": "^2.0.6",
+    "@types/istanbul-lib-instrument": "^1.7.8",
+    "@types/istanbul-lib-report": "^3.0.3",
+    "@types/istanbul-lib-source-maps": "^4.0.4",
+    "@types/istanbul-reports": "^3.0.4",
+    "@types/node": "^26.6.12",
+    "cross-env": "10.1.0",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-instrument": "^6.0.3",
+    "istanbul-lib-report": "^3.0.1",
+    "istanbul-lib-source-maps": "^5.0.6",
+    "istanbul-reports": "^3.2.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-svelte": "4.2.0",
+    "sass": "^1.109.0",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard-scss": "18.0.0",
+    "svelte-check": "^4.8.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.3"
+  },
+  "engines": {
+    "node": ">=26.13"
+  },
+  "prettier": {
+    "plugins": [
+      "prettier-plugin-svelte"
+    ],
+    "singleQuote": true,
+    "printWidth": 110,
+    "trailingComma": "none",
+    "arrowParens": "avoid",
+    "bracketSameLine": true
+  },
+  "stylelint": {
+    "extends": "stylelint-config-standard-scss"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
+  }
+}

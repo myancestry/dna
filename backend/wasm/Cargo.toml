@@ -1,0 +1,26 @@
+[package]
+name = "dna-roh-browser"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.100"
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+dna-roh-core = { path = "../core" }
+serde_json = "1"
+wasm-bindgen = "=0.2.130"
+serde = { version = "1", features = ["derive"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[[test]]
+name = "browser"
+path = "../../tests/backend/browser.rs"
+
+[[example]]
+name = "stage_fixture"
+path = "../../tests/backend/stage_fixture.rs"

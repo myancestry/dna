@@ -1,0 +1,72 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/README.md']
+  pull_request:
+    branches: [main]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+
+      - name: Install
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential
+          npm ci --allow-remote=root --no-audit --no-fund
+          npx playwright install --with-deps --only-shell chromium
+
+      - name: Verify
+        run: npm run verify
+
+      - name: Upload coverage
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: mydna-coverage
+          path: coverage/
+          if-no-files-found: warn
+
+      - name: Package
+        id: release
+        if: github.event_name != 'pull_request' || hashFiles('node_modules/plink-wasm/package.json') != ''
+        run: |
+          test -f dist/index.html
+          test -f node_modules/plink-wasm/package.json
+          cp -R badges dist/
+          git archive --format=tar.gz --output=dist/mydna-source.tar.gz HEAD
+
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        if: steps.release.outcome == 'success'
+        with:
+          name: mydna-dist
+          path: dist
+          include-hidden-files: true
+          if-no-files-found: error

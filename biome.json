@@ -1,0 +1,59 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": [
+      "**/*.ts",
+      "**/*.svelte",
+      "**/*.json",
+      "!**/package-lock.json",
+      "!**/fonts.json",
+      "!!**/node_modules",
+      "!!**/dist",
+      "!!**/reports-dist",
+      "!!**/target",
+      "!!**/.cache",
+      "!!**/playwright-report",
+      "!!**/test-results",
+      "!!**/public/engines",
+      "!!coverage"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "lineWidth": 110,
+    "lineEnding": "lf"
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "trailingCommas": "none",
+      "arrowParentheses": "asNeeded"
+    }
+  },
+  "html": {
+    "experimentalFullSupportEnabled": true
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "useBlockStatements": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.svelte"],
+      "formatter": {
+        "enabled": false
+      },
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useSemanticElements": "off"
+          }
+        }
+      }
+    }
+  ]
+}

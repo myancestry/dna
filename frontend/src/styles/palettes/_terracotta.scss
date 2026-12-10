@@ -1,0 +1,73 @@
+@mixin -dark {
+  --base: #211411;
+  --ink: #fff1e3;
+  --sub: #d4b5a4;
+  --sheet: #32211b;
+  --line: #50362e;
+  --accent: #ffa478;
+  --solid: #ffa47a;
+  --on: #4e1f11;
+  --active: #503025;
+  --bar: #a5664e;
+  --track: #543d31;
+  --secondary: #71c6c3;
+  --score: #61281c;
+  --tint: #8f4128;
+  --helix: #fca077;
+  --highlight: #ffd1a1;
+  --score-ink: #fff8eb;
+  --score-sub: #ffdfc5;
+  --score-line: #f7b28761;
+  --spot: #5c382c;
+  --g0: #fd976f;
+  --g1: #6dd1be;
+  --g2: #f6c15e;
+  --g3: #c598d0;
+  --g4: #e26d5b;
+  --g5: #80b5e3;
+}
+
+:root {
+  --base: #f9f1e9;
+  --ink: #43271f;
+  --sub: #755a4f;
+  --sheet: #fffdf9;
+  --line: #ebdcd0;
+  --accent: #9b381e;
+  --solid: #a23f23;
+  --on: #fff;
+  --active: #fae3d4;
+  --bar: #d79370;
+  --track: #f2e3d8;
+  --secondary: #357b83;
+  --score: #8b321e;
+  --tint: #b24926;
+  --helix: #ffd0a5;
+  --highlight: #fff6e4;
+  --score-ink: #fffbfa;
+  --score-sub: #fff0db;
+  --score-line: #ffd8b956;
+  --spot: #fffcf9;
+  --g0: #ac4f31;
+  --g1: #398285;
+  --g2: #d69a39;
+  --g3: #916089;
+  --g4: #e3754f;
+  --g5: #4d7193;
+
+  &[data-theme='dark'] {
+    @include -dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:not([data-theme]) {
+      @include -dark;
+    }
+  }
+
+  @for $i from 0 through 5 {
+    [data-group='#{$i}'] {
+      --group: var(--g#{$i});
+    }
+  }
+}

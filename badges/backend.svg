@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="24" viewBox="0 0 276 24" role="img" aria-label="Backend coverage, 99.37% lines, 99.61% branches">
+  <title>Backend coverage, 99.37% lines, 99.61% branches</title>
+  <rect width="276" height="24" rx="4" fill="#006574"/>
+  <path d="M4 0H76V24H4Q0 24 0 20V4Q0 0 4 0Z" fill="#0b343b"/>
+  <path d="M164.5 5v14" stroke="#63bbb8"/>
+  <g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+    <text x="38" y="16" font-weight="bold">Backend</text>
+    <text x="120" y="16">99.37% lines</text>
+    <text x="220" y="16">99.61% branches</text>
+  </g>
+</svg>
