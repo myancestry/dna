@@ -194,3 +194,274 @@ dialog .comparison {
     display: block;
   }
 }
+
+.experiment-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--sub);
+
+  select {
+    min-width: 0;
+    padding: 6px;
+    background: var(--base);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  span {
+    margin-inline-start: auto;
+    text-align: end;
+    font-size: 12px;
+  }
+}
+
+.experiment-empty {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-height: 75px;
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+}
+
+.experiment-note {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-y: auto;
+  max-height: 35%;
+  display: flex;
+  gap: 4px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+
+  .study-credit {
+    white-space: nowrap;
+  }
+
+  &:empty {
+    display: none;
+  }
+
+  p {
+    margin: 2px 0;
+  }
+
+  strong {
+    color: var(--accent);
+  }
+}
+
+@container (width < 450px) {
+  .experiment-controls {
+    font-size: 12px;
+    gap: 4px;
+
+    select {
+      padding-inline: 2px;
+    }
+
+    span {
+      font-size: 11px;
+    }
+  }
+
+  .experiment-note,
+  .experiment-empty {
+    font-size: 12px;
+  }
+}
+
+.compare-score {
+  color: var(--sub);
+  font-size: clamp(12px, 1vw, 15px);
+
+  strong {
+    color: var(--accent);
+    font-size: clamp(17px, min(1.6vw, 2.4vh), 26px);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+}
+
+.featured-gap {
+  font-size: clamp(12px, 1.06vw, 15px);
+  color: var(--ink);
+}
+
+.pool-stat {
+  margin-top: 3px;
+  line-height: 1.25;
+  color: var(--sub);
+  font-size: clamp(12px, 1vw, 14px);
+
+  b {
+    color: var(--accent);
+  }
+}
+
+.mobile-summary {
+  letter-spacing: -0.015em;
+
+  .mobile-gap {
+    font-size: clamp(11px, 3.9cqi, 14px);
+  }
+
+  .pool-stat {
+    font-size: clamp(11px, 3.8cqi, 13px);
+  }
+
+  strong {
+    margin-inline-end: 0.12em;
+  }
+}
+
+.direct-bars {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  flex: 1;
+  border-block: 1px solid var(--line);
+
+  .globalrow {
+    flex: 1 0 auto;
+    grid-template-columns: minmax(0, 31%) minmax(0, 1fr) 6em;
+    min-height: 36px;
+    padding: 5px 12px;
+    border-bottom: 1px solid var(--line);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .your-row {
+    background: var(--active);
+  }
+
+  .pooled-row {
+    font-weight: 650;
+    background: var(--base);
+  }
+
+  .pooled-row .bartrack div {
+    background: var(--secondary);
+  }
+
+  .bartrack {
+    height: clamp(7px, 1.4vh, 13px);
+  }
+
+  .globalrow strong {
+    font-variant-numeric: tabular-nums;
+    position: relative;
+    padding-right: 8px;
+  }
+
+  sup {
+    position: absolute;
+    font-size: 10px;
+    margin-inline-start: 1px;
+  }
+}
+
+.table-hint {
+  color: var(--sub);
+  font-size: 12px;
+}
+
+.contrast-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 20px;
+}
+
+.estimate-key {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+@container (width < 580px) {
+  .direct-bars .globalrow {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr) 5.25em;
+    min-height: 31px;
+    font-size: 12px;
+    padding: 4px 5px;
+  }
+
+  .comparison .table-hint {
+    display: none;
+  }
+
+  .contrast-note {
+    font-size: clamp(11px, 3.9cqi, 13px);
+    letter-spacing: -0.015em;
+  }
+
+  .experiment-tools .experiment-controls {
+    flex: 1 1 auto;
+    justify-content: end;
+  }
+}
+
+.contrast-note .short-contrast {
+  display: none;
+}
+
+.comparison .compact-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 8px;
+
+  select {
+    min-width: 0;
+    width: 100%;
+    color: var(--ink);
+    background: var(--base);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 7px clamp(2px, 1cqi, 8px);
+    font-size: clamp(11px, 3.6cqi, 14px);
+    text-overflow: ellipsis;
+  }
+}
+
+@container (width < 415px) {
+  .contrast-note .short-contrast {
+    display: inline;
+  }
+
+  .contrast-note .to-score {
+    display: none;
+  }
+}
+
+@media (width < 580px) {
+  .comparison:has(.mobile-summary) {
+    gap: clamp(5px, 0.8vh, 9px);
+  }
+}
+
+@media (height < 520px) {
+  .mobile-summary {
+    display: none;
+  }
+
+  .direct-bars .globalrow {
+    min-height: 25px;
+    padding-block: 3px;
+  }
+
+  .comparison .experiment-note {
+    max-height: 26px;
+  }
+}

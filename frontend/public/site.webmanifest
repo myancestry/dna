@@ -1,7 +1,7 @@
 {
-  "name": "MyDNA | Shared Ancestry",
-  "short_name": "MyDNA",
-  "description": "Private, local runs-of-homozygosity (ROH) shared ancestry analysis in your browser.",
+  "name": "FreeDNA | Ancestry Analysis",
+  "short_name": "FreeDNA",
+  "description": "DNA ancestry analysis in your browser for free in over 90 languages. DNA data never leaves your device.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

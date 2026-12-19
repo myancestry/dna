@@ -1,30 +1,77 @@
-import type { EngineFactory, EngineMessage, EngineRequest } from '../features/analysis/engine';
+import type {
+  EngineFactory,
+  EngineMessage,
+  EngineRequest,
+} from '../features/analysis/engine';
 
-export const browserEngine: EngineFactory = (file, assembly, signal, progress) =>
+export const browserEngine: EngineFactory = (
+  file: Parameters<EngineFactory>[0],
+  assembly: Parameters<EngineFactory>[1],
+  signal: Parameters<EngineFactory>[2],
+  progress: Parameters<EngineFactory>[3],
+): Promise<unknown> =>
   new Promise<unknown>((resolve, reject) => {
     signal.throwIfAborted();
-    const worker = new Worker(new URL('./analysis.worker.ts', import.meta.url), { type: 'module' });
-    const send = (request: EngineRequest) => worker.postMessage(request);
-    signal.addEventListener(
-      'abort',
-      () => {
-        worker.onmessage = worker.onerror = worker.onmessageerror = null;
-        send({ cancel: true });
-        setTimeout(() => worker.terminate(), 250);
-        reject(signal.reason);
-      },
-      { once: true }
+
+    const worker = new Worker(
+      new URL('./analysis.worker.ts', import.meta.url),
+      { type: 'module' },
     );
-    worker.onmessage = ({ data }: MessageEvent<EngineMessage>) => {
+
+    const send = (request: EngineRequest): void => {
+      worker.postMessage(request);
+    };
+
+    function finish(): void {
+      signal.removeEventListener('abort', cancel);
+
+      worker.onmessage = null;
+      worker.onerror = null;
+      worker.onmessageerror = null;
+
+      setTimeout(() => worker.terminate(), 250);
+
+      send({ cancel: true });
+    }
+
+    function cancel(): void {
+      finish();
+      reject(signal.reason);
+    }
+
+    function fail(reason: unknown): void {
+      finish();
+      reject(reason);
+    }
+
+    signal.addEventListener('abort', cancel, { once: true });
+
+    worker.onmessage = ({ data }: MessageEvent<EngineMessage>): void => {
       if (data.type === 'event') {
         progress(data.completed);
       } else if (data.type === 'error') {
-        reject(Error(data.message));
+        fail(new Error(data.message));
       } else {
+        finish();
         resolve(data.report);
       }
     };
-    worker.onerror = () => reject(Error('Local analysis worker failed.'));
-    worker.onmessageerror = () => reject(Error('Invalid worker message.'));
-    send({ file, assembly, base: new URL(import.meta.env.BASE_URL, document.baseURI).href });
+
+    worker.onerror = (): void => {
+      fail(new Error('Local analysis worker failed.'));
+    };
+
+    worker.onmessageerror = (): void => {
+      fail(new Error('Invalid worker message.'));
+    };
+
+    try {
+      send({
+        file,
+        assembly,
+        base: new URL(import.meta.env.BASE_URL, document.baseURI).href,
+      });
+    } catch (error) {
+      fail(error);
+    }
   });

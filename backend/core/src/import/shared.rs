@@ -3,7 +3,10 @@ use std::num::NonZeroUsize;
 use super::{ColumnMapping, Delimiter};
 use crate::{
     Error, Result,
-    model::*,
+    model::{
+        AssayAllele, Assembly, Autosome, Base, CallCoding, Genotype, InputFormat, MarkerId,
+        NumericAllele, Position, Rejection, SampleId, Snp,
+    },
     units::{InputByteLimit, PhredScore, ReadDepth},
 };
 
@@ -30,11 +33,12 @@ impl SampleSelection {
                                 .split_once(':')
                                 .is_some_and(|(_, iid)| iid == name.as_str())
                     })
-                    .map(|(i, _)| i)
+                    .map(|(index, _)| index)
                     .collect();
+
                 if matches.len() == 1 { Ok(matches[0]) } else { Err(sample_error(samples)) }
             }
-            Self::Index(idx) if idx.get() <= samples.len() => Ok(idx.get() - 1),
+            Self::Index(index) if index.get() <= samples.len() => Ok(index.get() - 1),
             _ => Err(sample_error(samples)),
         }
     }
@@ -44,6 +48,7 @@ pub(crate) fn sample_error(samples: &[SampleId]) -> Error {
     if samples.is_empty() {
         return Error::InvalidInput("no individuals are declared in the sample metadata".into());
     }
+
     Error::Ambiguous {
         kind: "sample",
         option: "a single-sample file or explicit sample selection",
@@ -81,7 +86,8 @@ impl Default for ImportOptions {
             include_filtered: false,
             min_depth: None,
             min_genotype_quality: None,
-            max_bytes: InputByteLimit::try_from(16 * 1024 * 1024 * 1024).expect("nonzero constant"),
+            max_bytes: InputByteLimit::try_from(16 * 1_024 * 1_024 * 1_024)
+                .expect("nonzero constant"),
         }
     }
 }
@@ -92,67 +98,79 @@ pub fn locus(
     position: &str,
     genotype: std::result::Result<Genotype, Rejection>,
 ) -> std::result::Result<Snp, Rejection> {
-    let chromosome: Autosome =
-        chromosome.parse::<Autosome>().map_err(|_| Rejection::NonAutosomal)?;
-    let position: Position = position.parse::<Position>().map_err(|_| Rejection::Malformed)?;
-    let genotype: Genotype = genotype?;
+    let chromosome = chromosome.parse::<Autosome>().map_err(|_| Rejection::NonAutosomal)?;
+
+    let position = position.parse::<Position>().map_err(|_| Rejection::Malformed)?;
+
+    let genotype = genotype?;
+
     let id: MarkerId = id.parse().unwrap_or_else(|_| {
         format!("chr{chromosome}:{position}").parse().expect("generated valid identifier")
     });
+
     Ok(Snp { id, chromosome, position, genotype })
 }
 
 pub fn call(alleles: &[&str], coding: CallCoding) -> std::result::Result<Genotype, Rejection> {
-    if alleles.iter().any(|a| {
+    if alleles.iter().any(|allele| {
         matches!(
-            a.trim().to_ascii_uppercase().as_str(),
+            allele.trim().to_ascii_uppercase().as_str(),
             "" | "." | "0" | "-" | "--" | "00" | "NN" | "N" | "?" | "NC" | "NOCALL" | "NO_CALL"
         )
     }) {
         return Err(Rejection::Missing);
     }
+
     if alleles.len() != 2 {
         return Err(Rejection::Haploid);
     }
+
     if coding == CallCoding::Assay {
-        let parse = |s: &str| match s.trim().to_ascii_uppercase().as_str() {
+        let parse = |allele: &str| match allele.trim().to_ascii_uppercase().as_str() {
             "A" => Ok(AssayAllele::A),
             "B" => Ok(AssayAllele::B),
             _ => Err(Rejection::Malformed),
         };
-        Ok(Genotype::Assay([parse(alleles[0])?, parse(alleles[1])?]))
-    } else {
-        if matches!(coding, CallCoding::Auto | CallCoding::Numeric)
-            && let (Some(a), Some(b)) =
-                (NumericAllele::parse(alleles[0]), NumericAllele::parse(alleles[1]))
-        {
-            return Ok(Genotype::Numeric([a, b]));
-        }
-        if coding == CallCoding::Numeric {
-            return Err(Rejection::Malformed);
-        }
-        let a: Base = Base::parse(alleles[0]).ok_or(Rejection::NonSnp)?;
-        let b: Base = Base::parse(alleles[1]).ok_or(Rejection::NonSnp)?;
-        Ok(Genotype::Dna([a, b]))
+
+        return Ok(Genotype::Assay([parse(alleles[0])?, parse(alleles[1])?]));
     }
+
+    if matches!(coding, CallCoding::Auto | CallCoding::Numeric)
+        && let (Some(first), Some(second)) =
+            (NumericAllele::parse(alleles[0]), NumericAllele::parse(alleles[1]))
+    {
+        return Ok(Genotype::Numeric([first, second]));
+    }
+
+    if coding == CallCoding::Numeric {
+        return Err(Rejection::Malformed);
+    }
+
+    let first = Base::parse(alleles[0]).ok_or(Rejection::NonSnp)?;
+    let second = Base::parse(alleles[1]).ok_or(Rejection::NonSnp)?;
+
+    Ok(Genotype::Dna([first, second]))
 }
 
 pub(crate) fn combined_call(
-    val: &str,
+    value: &str,
     coding: CallCoding,
 ) -> std::result::Result<Genotype, Rejection> {
-    let val: String = val.trim().to_ascii_uppercase();
-    if val.is_empty() {
+    let value = value.trim().to_ascii_uppercase();
+
+    if value.is_empty() {
         return Err(Rejection::Missing);
     }
-    if val.contains(['/', '|', ' ']) {
+
+    if value.contains(['/', '|', ' ']) {
         return call(
-            &val.split(['/', '|', ' ']).filter(|s| !s.is_empty()).collect::<Vec<_>>(),
+            &value.split(['/', '|', ' ']).filter(|allele| !allele.is_empty()).collect::<Vec<_>>(),
             coding,
         );
     }
-    if val.len() == 1 && coding == CallCoding::Iupac {
-        let iupac = match val.as_str() {
+
+    if value.len() == 1 && coding == CallCoding::Iupac {
+        let iupac = match value.as_str() {
             "A" => Some([Base::A; 2]),
             "C" => Some([Base::C; 2]),
             "G" => Some([Base::G; 2]),
@@ -165,10 +183,13 @@ pub(crate) fn combined_call(
             "M" => Some([Base::A, Base::C]),
             _ => None,
         };
+
         if let Some(pair) = iupac {
             return Ok(Genotype::Dna(pair));
         }
     }
-    let chars: Vec<String> = val.chars().map(|c| c.to_string()).collect();
-    call(&chars.iter().map(String::as_str).collect::<Vec<_>>(), coding)
+
+    let characters: Vec<String> = value.chars().map(|character| character.to_string()).collect();
+
+    call(&characters.iter().map(String::as_str).collect::<Vec<_>>(), coding)
 }

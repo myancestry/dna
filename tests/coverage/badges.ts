@@ -2,18 +2,21 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { type Coverage, type Layer, type Metric, metric } from './gate.ts';
 
-function percentage(value: Metric) {
+function percentage(value: Metric): string {
   const { pass, percent } = metric(value);
+
   if (!pass || !value.pass || percent !== value.percent) {
-    throw Error('Cannot display invalid or failing coverage');
+    throw new Error('Cannot display invalid or failing coverage');
   }
+
   return `${percent.toFixed(2)}%`;
 }
 
-function badge(label: string, coverage: Coverage) {
+function badge(label: string, coverage: Coverage): string {
   const lines = `${percentage(coverage.lines)} lines`;
   const branches = `${percentage(coverage.branches)} branches`;
   const title = `${label} coverage, ${lines}, ${branches}`;
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="276" height="24" viewBox="0 0 276 24" role="img" aria-label="${title}">
   <title>${title}</title>
   <rect width="276" height="24" rx="4" fill="#006574"/>
@@ -28,9 +31,17 @@ function badge(label: string, coverage: Coverage) {
 `;
 }
 
-export function writeBadges({ frontend, backend }: Record<Layer, Coverage>, directory = 'badges') {
-  const images = { frontend: badge('Frontend', frontend), backend: badge('Backend', backend) };
+export function writeBadges(
+  { frontend, backend }: Record<Layer, Coverage>,
+  directory = 'badges',
+): void {
+  const images = {
+    frontend: badge('Frontend', frontend),
+    backend: badge('Backend', backend),
+  };
+
   mkdirSync(directory, { recursive: true });
+
   for (const [layer, svg] of Object.entries(images)) {
     writeFileSync(join(directory, `${layer}.svg`), svg);
   }

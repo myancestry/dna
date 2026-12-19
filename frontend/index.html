@@ -1,61 +1,48 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PH1F52C6M7"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
+    <title>FreeDNA | Ancestry Analysis</title>
 
-      gtag('config', 'G-PH1F52C6M7');
-    </script>
-
-    <title>MyDNA | Shared Ancestry</title>
     <meta
       name="description"
-      content="Run private, local runs-of-homozygosity (ROH) shared ancestry analysis in your browser. Supports 23andMe, AncestryDNA, MyHeritage, FTDNA &amp; Living DNA (TXT/CSV)." />
+      content="Run downloadable DNA ancestry analysis in your browser privately for free in over 90 languages. Your DNA data never leaves your device. Supports DNA files (TXT/CSV) exported from 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA &amp; Living DNA, etc." />
     <meta
       name="keywords"
-      content="ROH, runs of homozygosity, shared ancestry, DNA analysis, local DNA tool, 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, Living DNA, raw DNA, CSV, TXT" />
+      content="ancestry, ancestry analysis, ROH, runs of homozygosity, shared ancestry, DNA, DNA analysis, DNA tool, free, private, privacy-first, 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, Living DNA, DNA file, DNA kit, CSV, TXT" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="author" content="MyDNA" />
+    <meta name="author" content="FreeDNA" />
+
     <link rel="canonical" href="https://myancestry.github.io/dna/" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="MyDNA" />
+    <meta property="og:site_name" content="FreeDNA" />
     <meta property="og:url" content="https://myancestry.github.io/dna/" />
-    <meta property="og:title" content="MyDNA | Shared Ancestry" />
+    <meta property="og:title" content="FreeDNA | Ancestry Analysis" />
     <meta
       property="og:description"
-      content="Private single-sample runs-of-homozygosity (ROH) shared ancestry analysis directly in your browser. Works with 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, and Living DNA files in 50 languages." />
+      content="Run downloadable DNA ancestry analysis in your browser privately for free in over 90 languages. Your DNA data never leaves your device. Supports DNA files (TXT/CSV) downloaded from 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA &amp; Living DNA, etc." />
     <meta property="og:image" content="https://myancestry.github.io/dna/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="MyDNA browser-based runs-of-homozygosity (ROH) shared ancestry analyzer" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:image:alt" content="FreeDNA browser-based DNA ancestry analysis" />
+    <meta property="og:locale" content="en_GB" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="MyDNA | Shared Ancestry" />
+    <meta name="twitter:title" content="FreeDNA | Ancestry Analysis" />
     <meta
       name="twitter:description"
-      content="Private single-sample ROH shared ancestry analysis locally in your browser. Supports 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA &amp; Living DNA (TXT/CSV)." />
+      content="Run downloadable DNA ancestry analysis in your browser privately for free in over 90 languages. Your DNA data never leaves your device. Supports DNA files (TXT/CSV) downloaded from 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA &amp; Living DNA, etc." />
     <meta name="twitter:image" content="https://myancestry.github.io/dna/og-image.png" />
-    <meta
-      name="twitter:image:alt"
-      content="MyDNA browser-based runs-of-homozygosity (ROH) shared ancestry analyzer" />
+    <meta name="twitter:image:alt" content="FreeDNA browser-based DNA ancestry analysis" />
 
     <meta name="theme-color" content="#ecf6f7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#071b23" media="(prefers-color-scheme: dark)" />
-    <meta name="application-name" content="MyDNA" />
-    <meta name="apple-mobile-web-app-title" content="MyDNA" />
+    <meta name="application-name" content="FreeDNA" />
+    <meta name="apple-mobile-web-app-title" content="FreeDNA" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="format-detection" content="telephone=no" />
@@ -68,9 +55,9 @@
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "MyDNA | Shared Ancestry",
+        "name": "FreeDNA | Ancestry Analysis",
         "url": "https://myancestry.github.io/dna/",
-        "description": "Single-sample runs-of-homozygosity (ROH) shared ancestry analysis running locally in your browser with full privacy. Supports raw DNA TXT and CSV files from 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, and Living DNA.",
+        "description": "Run downloadable DNA ancestry analysis in your browser privately for free in over 90 languages. Your DNA data never leaves your device. Supports DNA files (TXT/CSV) downloaded from 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA &amp; Living DNA, etc.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript and a modern web browser",
@@ -80,24 +67,26 @@
           "priceCurrency": "NZD"
         },
         "featureList": [
-          "100% local browser-based ROH analysis",
-          "Supports 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, and Living DNA (TXT and CSV)",
-          "Available in 50 languages"
+          "Free privacy-first browser-based DNA ancestry analysis",
+          "Your DNA data never leaves your device",
+          "Supports 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, and Living DNA file data (TXT and CSV)",
+          "Available in over 90 languages"
         ]
       }
     </script>
   </head>
+
   <body>
     <div id="app">
-      <div class="startup" role="status"><strong>MyDNA</strong>Preparing local analysis…</div>
+      <div class="startup" role="status"><strong>FreeDNA</strong>Preparing local analysis…</div>
     </div>
 
     <noscript>
       <main>
-        <h1>MyDNA — Local ROH Shared Ancestry Analysis</h1>
+        <h1>FreeDNA — Ancestry Analysis</h1>
         <p>
-          Analyze single-sample runs of homozygosity (ROH) for shared ancestry directly in your browser — your
-          DNA file never leaves your device. Available in 50 languages and compatible with raw DNA TXT and CSV
+          Privacy-first downloadable DNA ancestry analysis directly in your browser for free — your DNA data
+          never leaves your device. Available in over 90 languages and compatible with raw DNA TXT and CSV
           exports from 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, and Living DNA. Please enable
           JavaScript to run the local analysis.
         </p>

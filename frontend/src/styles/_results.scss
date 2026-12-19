@@ -458,7 +458,7 @@ dd span {
 
 #info span + span::before,
 #info b + span::before {
-  content: '·';
+  content: '-';
   margin-right: 12px;
 }
 

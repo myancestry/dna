@@ -146,6 +146,45 @@ dialog table {
     color: var(--accent);
   }
 
+  .threshold-description h3 {
+    margin-bottom: 3px;
+    color: var(--ink);
+    font-size: 16px;
+  }
+
+  .founder-note {
+    padding-block: 3px;
+    padding-inline-start: 12px;
+    border-inline-start: 3px solid var(--secondary);
+
+    h4 {
+      color: var(--ink);
+      font-size: 14px;
+      margin: 0 0 2px;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+
+  .study-mean {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    padding-block: 8px;
+    border-block: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--sub);
+
+    b {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
   .definition {
     font-size: 13px;
   }

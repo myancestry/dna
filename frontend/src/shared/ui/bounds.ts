@@ -1,3 +1,6 @@
 import { createContext } from 'svelte';
 
-export const [getBounds, setBounds] = createContext<{ width: number; height: number }>();
+export const [getBounds, setBounds] = createContext<{
+  width: number;
+  height: number;
+}>();

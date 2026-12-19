@@ -3,12 +3,16 @@ import { setupLanguage } from './i18n/locale';
 import { browserEngine } from './infrastructure/browser-engine';
 import { needsIsolationReload } from './infrastructure/isolation';
 
-async function launch() {
+async function launch(): Promise<void> {
   const isolated = globalThis.crossOriginIsolated;
+
   if (!isolated && import.meta.env.PROD && (await needsIsolationReload())) {
-    return location.reload();
+    location.reload();
+    return;
   }
+
   await setupLanguage(true);
+
   start(isolated ? browserEngine : 'restricted');
 }
 

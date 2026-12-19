@@ -8,7 +8,7 @@ for (const path of [
   '.cache',
   'target',
   'test-results',
-  'playwright-report'
+  'playwright-report',
 ]) {
   rmSync(path, { recursive: true, force: true });
 }

@@ -1,11 +1,11 @@
 {
-  "name": "dna-roh",
+  "name": "free-dna",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "license": "AGPL-3.0-only",
   "author": "Adam Ross",
-  "description": "Single-sample runs-of-homozygosity (ROH) shared ancestry analysis using PLINK 2 WebAssembly locally in the browser",
+  "description": "Free privacy-first DNA ancestry analysis using PLINK 2 WebAssembly locally in the browser. DNA data never leaves the device.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/myancestry/dna.git"
@@ -32,7 +32,7 @@
     "test:tools": "node --test tests/tooling.test.ts tests/coverage/*.test.ts tests/backend/stage-plink.test.ts",
     "test:backend": "npm run coverage:backend && npm run test:wasm",
     "test:rust": "cargo test --locked --workspace",
-    "test:wasm": "npm run build:backend && node --test tests/backend/codec.test.ts",
+    "test:wasm": "npm run build:backend && node --experimental-test-coverage --test-coverage-include=\"contracts/*.ts\" --test-coverage-include-all --test-coverage-lines=90.01 --test-coverage-branches=90.01 --test-coverage-functions=90.01 --test tests/backend/codec.test.ts tests/backend/engine.test.ts tests/frontend/regional.test.ts",
     "test:frontend": "npm run coverage:frontend",
     "test:ui": "npm run build:reports && cross-env MYDNA_SUITE=both npm run coverage:ui",
     "test:reports": "npm run build:reports && cross-env MYDNA_SUITE=viewer playwright test",
@@ -47,13 +47,13 @@
     "verify:fix": "npm run format && npm run test"
   },
   "dependencies": {
-    "svelte": "^5.61.0",
+    "svelte": "^5.61.1",
     "valibot": "^1.6.0",
     "plink-wasm": "https://github.com/myancestry/plink-wasm/releases/download/v1/plink-wasm-1.0.0.tgz"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/istanbul-lib-coverage": "^2.0.6",
     "@types/istanbul-lib-instrument": "^1.7.8",
@@ -72,9 +72,9 @@
     "sass": "^1.109.0",
     "stylelint": "18.2.0",
     "stylelint-config-standard-scss": "18.0.0",
-    "svelte-check": "^4.8.0",
+    "svelte-check": "^4.8.1",
     "typescript": "^6.0.3",
-    "vite": "^8.4.3"
+    "vite": "^8.4.4"
   },
   "engines": {
     "node": ">=26.13"

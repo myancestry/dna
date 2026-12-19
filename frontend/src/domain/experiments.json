@@ -1,0 +1,4149 @@
+[
+  {
+    "id": "hgdp650k-original",
+    "title": "HGDP 650K",
+    "cohort": 1043,
+    "upstream": "72119068234ce0acf7189e53dfe67a527bc53e2c",
+    "checksum": "ede0aa17759b8f0f64e31c9aa191df7756f7e07899825ddfdfff624f67d01924",
+    "config": {
+      "min_snps": 100,
+      "min_length_bp": 500000,
+      "max_gap_bp": 1000000,
+      "max_heterozygous": 1,
+      "max_density_bp_per_snp": 50000,
+      "window_snps": 50
+    },
+    "recipe": "e6e8e11c2a27b6b40393d38a6a07af6b0ef4f257",
+    "version": "2.0.0-b.1-dev",
+    "rows": [
+      {
+        "scope": "region",
+        "label": "Africa",
+        "n": 121,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.0210678050576837
+      },
+      {
+        "scope": "region",
+        "label": "Africa",
+        "n": 121,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.014400856635875339
+      },
+      {
+        "scope": "region",
+        "label": "Africa",
+        "n": 121,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.010887710519148618
+      },
+      {
+        "scope": "region",
+        "label": "Africa",
+        "n": 121,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.008836109651881602
+      },
+      {
+        "scope": "region",
+        "label": "Africa",
+        "n": 121,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.004600822412863677
+      },
+      {
+        "scope": "region",
+        "label": "Africa",
+        "n": 121,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0021856260255308977
+      },
+      {
+        "scope": "region",
+        "label": "Americas",
+        "n": 108,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.1720645579373226
+      },
+      {
+        "scope": "region",
+        "label": "Americas",
+        "n": 108,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.11586793461328596
+      },
+      {
+        "scope": "region",
+        "label": "Americas",
+        "n": 108,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.09069121251751815
+      },
+      {
+        "scope": "region",
+        "label": "Americas",
+        "n": 108,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.07845680521526054
+      },
+      {
+        "scope": "region",
+        "label": "Americas",
+        "n": 108,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.05842769972874404
+      },
+      {
+        "scope": "region",
+        "label": "Americas",
+        "n": 108,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.042493644083786745
+      },
+      {
+        "scope": "region",
+        "label": "Central and South Asia",
+        "n": 207,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.05297026582741668
+      },
+      {
+        "scope": "region",
+        "label": "Central and South Asia",
+        "n": 207,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.03844655251012239
+      },
+      {
+        "scope": "region",
+        "label": "Central and South Asia",
+        "n": 207,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.03262245837776155
+      },
+      {
+        "scope": "region",
+        "label": "Central and South Asia",
+        "n": 207,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.02999894351102264
+      },
+      {
+        "scope": "region",
+        "label": "Central and South Asia",
+        "n": 207,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.022932091808048814
+      },
+      {
+        "scope": "region",
+        "label": "Central and South Asia",
+        "n": 207,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.016065540045986655
+      },
+      {
+        "scope": "region",
+        "label": "East Asia",
+        "n": 235,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.04877653045789259
+      },
+      {
+        "scope": "region",
+        "label": "East Asia",
+        "n": 235,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.02176683879582429
+      },
+      {
+        "scope": "region",
+        "label": "East Asia",
+        "n": 235,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.011315653934974466
+      },
+      {
+        "scope": "region",
+        "label": "East Asia",
+        "n": 235,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.0075379934355674
+      },
+      {
+        "scope": "region",
+        "label": "East Asia",
+        "n": 235,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0035335858885197262
+      },
+      {
+        "scope": "region",
+        "label": "East Asia",
+        "n": 235,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0018951529154007645
+      },
+      {
+        "scope": "region",
+        "label": "Europe",
+        "n": 160,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.035115388500032936
+      },
+      {
+        "scope": "region",
+        "label": "Europe",
+        "n": 160,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.016383908273851992
+      },
+      {
+        "scope": "region",
+        "label": "Europe",
+        "n": 160,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.009736902806700505
+      },
+      {
+        "scope": "region",
+        "label": "Europe",
+        "n": 160,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.007198995364160465
+      },
+      {
+        "scope": "region",
+        "label": "Europe",
+        "n": 160,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0038466742974593736
+      },
+      {
+        "scope": "region",
+        "label": "Europe",
+        "n": 160,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.002413665167631914
+      },
+      {
+        "scope": "region",
+        "label": "Middle East",
+        "n": 176,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.051454576162386356
+      },
+      {
+        "scope": "region",
+        "label": "Middle East",
+        "n": 176,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.03703586618324433
+      },
+      {
+        "scope": "region",
+        "label": "Middle East",
+        "n": 176,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.03140082503104584
+      },
+      {
+        "scope": "region",
+        "label": "Middle East",
+        "n": 176,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.028890771926743008
+      },
+      {
+        "scope": "region",
+        "label": "Middle East",
+        "n": 176,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.02194449739782027
+      },
+      {
+        "scope": "region",
+        "label": "Middle East",
+        "n": 176,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.015114009808876143
+      },
+      {
+        "scope": "region",
+        "label": "Oceania",
+        "n": 36,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.11402226339965876
+      },
+      {
+        "scope": "region",
+        "label": "Oceania",
+        "n": 36,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.057701123557423545
+      },
+      {
+        "scope": "region",
+        "label": "Oceania",
+        "n": 36,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.03261556171525254
+      },
+      {
+        "scope": "region",
+        "label": "Oceania",
+        "n": 36,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.021552780582240177
+      },
+      {
+        "scope": "region",
+        "label": "Oceania",
+        "n": 36,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.006779235052858138
+      },
+      {
+        "scope": "region",
+        "label": "Oceania",
+        "n": 36,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.002700191973219716
+      },
+      {
+        "scope": "global",
+        "label": "All",
+        "n": 1043,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.05976872042192096
+      },
+      {
+        "scope": "global",
+        "label": "All",
+        "n": 1043,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.03695768197308185
+      },
+      {
+        "scope": "global",
+        "label": "All",
+        "n": 1043,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.027596070335484016
+      },
+      {
+        "scope": "global",
+        "label": "All",
+        "n": 1043,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.023524668469414117
+      },
+      {
+        "scope": "global",
+        "label": "All",
+        "n": 1043,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.01645827292640639
+      },
+      {
+        "scope": "global",
+        "label": "All",
+        "n": 1043,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.011282992424732349
+      },
+      {
+        "scope": "population",
+        "label": "Adygei",
+        "n": 17,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.029974859734008995
+      },
+      {
+        "scope": "population",
+        "label": "Adygei",
+        "n": 17,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.01357485977197976
+      },
+      {
+        "scope": "population",
+        "label": "Adygei",
+        "n": 17,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.008385045907594039
+      },
+      {
+        "scope": "population",
+        "label": "Adygei",
+        "n": 17,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.006151814256601095
+      },
+      {
+        "scope": "population",
+        "label": "Adygei",
+        "n": 17,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0034782012202487396
+      },
+      {
+        "scope": "population",
+        "label": "Adygei",
+        "n": 17,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0026779097131813478
+      },
+      {
+        "scope": "population",
+        "label": "Balochi",
+        "n": 25,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.07262569638468411
+      },
+      {
+        "scope": "population",
+        "label": "Balochi",
+        "n": 25,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.059296786237149936
+      },
+      {
+        "scope": "population",
+        "label": "Balochi",
+        "n": 25,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.053493089410382305
+      },
+      {
+        "scope": "population",
+        "label": "Balochi",
+        "n": 25,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.05104317098494181
+      },
+      {
+        "scope": "population",
+        "label": "Balochi",
+        "n": 25,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.041339982247616286
+      },
+      {
+        "scope": "population",
+        "label": "Balochi",
+        "n": 25,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.029989424231539653
+      },
+      {
+        "scope": "population",
+        "label": "Bantu",
+        "n": 20,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.016331511997710994
+      },
+      {
+        "scope": "population",
+        "label": "Bantu",
+        "n": 20,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.010643416351274939
+      },
+      {
+        "scope": "population",
+        "label": "Bantu",
+        "n": 20,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.007852045232000641
+      },
+      {
+        "scope": "population",
+        "label": "Bantu",
+        "n": 20,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.005886069856819038
+      },
+      {
+        "scope": "population",
+        "label": "Bantu",
+        "n": 20,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.002927181313572302
+      },
+      {
+        "scope": "population",
+        "label": "Bantu",
+        "n": 20,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0013245092668619026
+      },
+      {
+        "scope": "population",
+        "label": "Bedouin",
+        "n": 48,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.06462163546237872
+      },
+      {
+        "scope": "population",
+        "label": "Bedouin",
+        "n": 48,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.04940071697103491
+      },
+      {
+        "scope": "population",
+        "label": "Bedouin",
+        "n": 48,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.04279452397418557
+      },
+      {
+        "scope": "population",
+        "label": "Bedouin",
+        "n": 48,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.03933261465509567
+      },
+      {
+        "scope": "population",
+        "label": "Bedouin",
+        "n": 48,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.02997506048634704
+      },
+      {
+        "scope": "population",
+        "label": "Bedouin",
+        "n": 48,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.020311322742341823
+      },
+      {
+        "scope": "population",
+        "label": "Biaka_HG",
+        "n": 32,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.02714692166322284
+      },
+      {
+        "scope": "population",
+        "label": "Biaka_HG",
+        "n": 32,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.021192666130966074
+      },
+      {
+        "scope": "population",
+        "label": "Biaka_HG",
+        "n": 32,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.017209249601277486
+      },
+      {
+        "scope": "population",
+        "label": "Biaka_HG",
+        "n": 32,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.0143518337202489
+      },
+      {
+        "scope": "population",
+        "label": "Biaka_HG",
+        "n": 32,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.006744300420763467
+      },
+      {
+        "scope": "population",
+        "label": "Biaka_HG",
+        "n": 32,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0022818043896182605
+      },
+      {
+        "scope": "population",
+        "label": "Brahui",
+        "n": 25,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.05298508244563704
+      },
+      {
+        "scope": "population",
+        "label": "Brahui",
+        "n": 25,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.03855120513194098
+      },
+      {
+        "scope": "population",
+        "label": "Brahui",
+        "n": 25,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.03290322850313684
+      },
+      {
+        "scope": "population",
+        "label": "Brahui",
+        "n": 25,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.029998870524648783
+      },
+      {
+        "scope": "population",
+        "label": "Brahui",
+        "n": 25,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.02319156801796185
+      },
+      {
+        "scope": "population",
+        "label": "Brahui",
+        "n": 25,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.01747364047702917
+      },
+      {
+        "scope": "population",
+        "label": "Burusho",
+        "n": 25,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.033813554766854007
+      },
+      {
+        "scope": "population",
+        "label": "Burusho",
+        "n": 25,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.019631382997041938
+      },
+      {
+        "scope": "population",
+        "label": "Burusho",
+        "n": 25,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.014770387547108764
+      },
+      {
+        "scope": "population",
+        "label": "Burusho",
+        "n": 25,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.012466726893933472
+      },
+      {
+        "scope": "population",
+        "label": "Burusho",
+        "n": 25,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.00806186872478699
+      },
+      {
+        "scope": "population",
+        "label": "Burusho",
+        "n": 25,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.005292014100597997
+      },
+      {
+        "scope": "population",
+        "label": "Cambodians",
+        "n": 11,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.04039581213753679
+      },
+      {
+        "scope": "population",
+        "label": "Cambodians",
+        "n": 11,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.016408501271299655
+      },
+      {
+        "scope": "population",
+        "label": "Cambodians",
+        "n": 11,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.007456915986895013
+      },
+      {
+        "scope": "population",
+        "label": "Cambodians",
+        "n": 11,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.004346925188138681
+      },
+      {
+        "scope": "population",
+        "label": "Cambodians",
+        "n": 11,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0010551080657172523
+      },
+      {
+        "scope": "population",
+        "label": "Cambodians",
+        "n": 11,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0006358453882020164
+      },
+      {
+        "scope": "population",
+        "label": "Colombians",
+        "n": 13,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.15010144782508214
+      },
+      {
+        "scope": "population",
+        "label": "Colombians",
+        "n": 13,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.09057405466466256
+      },
+      {
+        "scope": "population",
+        "label": "Colombians",
+        "n": 13,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.06480456624614508
+      },
+      {
+        "scope": "population",
+        "label": "Colombians",
+        "n": 13,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.05214593518547535
+      },
+      {
+        "scope": "population",
+        "label": "Colombians",
+        "n": 13,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.03669343930506351
+      },
+      {
+        "scope": "population",
+        "label": "Colombians",
+        "n": 13,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.026492891505252317
+      },
+      {
+        "scope": "population",
+        "label": "Dai",
+        "n": 10,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.05090210591891882
+      },
+      {
+        "scope": "population",
+        "label": "Dai",
+        "n": 10,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.021565675452966074
+      },
+      {
+        "scope": "population",
+        "label": "Dai",
+        "n": 10,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.011699208543200102
+      },
+      {
+        "scope": "population",
+        "label": "Dai",
+        "n": 10,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.00820617633775828
+      },
+      {
+        "scope": "population",
+        "label": "Dai",
+        "n": 10,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.004555014510831021
+      },
+      {
+        "scope": "population",
+        "label": "Dai",
+        "n": 10,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0031757899825182053
+      },
+      {
+        "scope": "population",
+        "label": "Daur",
+        "n": 9,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.04557246072277492
+      },
+      {
+        "scope": "population",
+        "label": "Daur",
+        "n": 9,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.020482322561315033
+      },
+      {
+        "scope": "population",
+        "label": "Daur",
+        "n": 9,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.010069309127841928
+      },
+      {
+        "scope": "population",
+        "label": "Daur",
+        "n": 9,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.005972177518724433
+      },
+      {
+        "scope": "population",
+        "label": "Daur",
+        "n": 9,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.001354482785381418
+      },
+      {
+        "scope": "population",
+        "label": "Daur",
+        "n": 9,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.00045728104381545796
+      },
+      {
+        "scope": "population",
+        "label": "Druze",
+        "n": 47,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.058222636667531406
+      },
+      {
+        "scope": "population",
+        "label": "Druze",
+        "n": 47,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.04266007708212798
+      },
+      {
+        "scope": "population",
+        "label": "Druze",
+        "n": 47,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.037033520858011204
+      },
+      {
+        "scope": "population",
+        "label": "Druze",
+        "n": 47,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.034751249840407956
+      },
+      {
+        "scope": "population",
+        "label": "Druze",
+        "n": 47,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.028276242205953317
+      },
+      {
+        "scope": "population",
+        "label": "Druze",
+        "n": 47,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0207638319776805
+      },
+      {
+        "scope": "population",
+        "label": "French",
+        "n": 29,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.03169419664590723
+      },
+      {
+        "scope": "population",
+        "label": "French",
+        "n": 29,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.012918688800790036
+      },
+      {
+        "scope": "population",
+        "label": "French",
+        "n": 29,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.0067646773235333834
+      },
+      {
+        "scope": "population",
+        "label": "French",
+        "n": 29,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.0048517429007309265
+      },
+      {
+        "scope": "population",
+        "label": "French",
+        "n": 29,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.002476254429445328
+      },
+      {
+        "scope": "population",
+        "label": "French",
+        "n": 29,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0019763971818085166
+      },
+      {
+        "scope": "population",
+        "label": "French_Basque",
+        "n": 24,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.042913846011265015
+      },
+      {
+        "scope": "population",
+        "label": "French_Basque",
+        "n": 24,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.02284241173504339
+      },
+      {
+        "scope": "population",
+        "label": "French_Basque",
+        "n": 24,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.014353160410935645
+      },
+      {
+        "scope": "population",
+        "label": "French_Basque",
+        "n": 24,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.01044878297296952
+      },
+      {
+        "scope": "population",
+        "label": "French_Basque",
+        "n": 24,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.004372388252440629
+      },
+      {
+        "scope": "population",
+        "label": "French_Basque",
+        "n": 24,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0020271175949280536
+      },
+      {
+        "scope": "population",
+        "label": "Han",
+        "n": 44,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.042922670323415145
+      },
+      {
+        "scope": "population",
+        "label": "Han",
+        "n": 44,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.01511365535185409
+      },
+      {
+        "scope": "population",
+        "label": "Han",
+        "n": 44,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.0050611213335293075
+      },
+      {
+        "scope": "population",
+        "label": "Han",
+        "n": 44,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.001938957207745677
+      },
+      {
+        "scope": "population",
+        "label": "Han",
+        "n": 44,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.00031665985058746765
+      },
+      {
+        "scope": "population",
+        "label": "Han",
+        "n": 44,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.00019897045415233315
+      },
+      {
+        "scope": "population",
+        "label": "Hazara",
+        "n": 24,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.038855038525233976
+      },
+      {
+        "scope": "population",
+        "label": "Hazara",
+        "n": 24,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.023778658245077657
+      },
+      {
+        "scope": "population",
+        "label": "Hazara",
+        "n": 24,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.01800787256148115
+      },
+      {
+        "scope": "population",
+        "label": "Hazara",
+        "n": 24,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.01606963567932539
+      },
+      {
+        "scope": "population",
+        "label": "Hazara",
+        "n": 24,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.012746458334022444
+      },
+      {
+        "scope": "population",
+        "label": "Hazara",
+        "n": 24,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.008875256815508886
+      },
+      {
+        "scope": "population",
+        "label": "Hezhen",
+        "n": 9,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.049559226013037895
+      },
+      {
+        "scope": "population",
+        "label": "Hezhen",
+        "n": 9,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.02228718212908916
+      },
+      {
+        "scope": "population",
+        "label": "Hezhen",
+        "n": 9,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.011555888999647317
+      },
+      {
+        "scope": "population",
+        "label": "Hezhen",
+        "n": 9,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.008447311645885799
+      },
+      {
+        "scope": "population",
+        "label": "Hezhen",
+        "n": 9,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.005534892266738329
+      },
+      {
+        "scope": "population",
+        "label": "Hezhen",
+        "n": 9,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0045103071688077515
+      },
+      {
+        "scope": "population",
+        "label": "Japanese",
+        "n": 29,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.052218696792697104
+      },
+      {
+        "scope": "population",
+        "label": "Japanese",
+        "n": 29,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.022582646461937073
+      },
+      {
+        "scope": "population",
+        "label": "Japanese",
+        "n": 29,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.010574779978730828
+      },
+      {
+        "scope": "population",
+        "label": "Japanese",
+        "n": 29,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.006124203963827953
+      },
+      {
+        "scope": "population",
+        "label": "Japanese",
+        "n": 29,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.003179640430602186
+      },
+      {
+        "scope": "population",
+        "label": "Japanese",
+        "n": 29,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.002226349528089886
+      },
+      {
+        "scope": "population",
+        "label": "Kalash",
+        "n": 25,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.07373726478513795
+      },
+      {
+        "scope": "population",
+        "label": "Kalash",
+        "n": 25,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.054811886671207934
+      },
+      {
+        "scope": "population",
+        "label": "Kalash",
+        "n": 25,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.045286941645529294
+      },
+      {
+        "scope": "population",
+        "label": "Kalash",
+        "n": 25,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.03969340164510608
+      },
+      {
+        "scope": "population",
+        "label": "Kalash",
+        "n": 25,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.022274317776917574
+      },
+      {
+        "scope": "population",
+        "label": "Kalash",
+        "n": 25,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.009588500070061233
+      },
+      {
+        "scope": "population",
+        "label": "Karitiana",
+        "n": 24,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.20622485676697133
+      },
+      {
+        "scope": "population",
+        "label": "Karitiana",
+        "n": 24,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.14417314358196576
+      },
+      {
+        "scope": "population",
+        "label": "Karitiana",
+        "n": 24,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.11499640170094137
+      },
+      {
+        "scope": "population",
+        "label": "Karitiana",
+        "n": 24,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.10048495899137677
+      },
+      {
+        "scope": "population",
+        "label": "Karitiana",
+        "n": 24,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.07301582896210493
+      },
+      {
+        "scope": "population",
+        "label": "Karitiana",
+        "n": 24,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.051570737528425566
+      },
+      {
+        "scope": "population",
+        "label": "Lahu",
+        "n": 10,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.06480035000769549
+      },
+      {
+        "scope": "population",
+        "label": "Lahu",
+        "n": 10,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.035900797516884214
+      },
+      {
+        "scope": "population",
+        "label": "Lahu",
+        "n": 10,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.025160500008299357
+      },
+      {
+        "scope": "population",
+        "label": "Lahu",
+        "n": 10,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.019865384810755768
+      },
+      {
+        "scope": "population",
+        "label": "Lahu",
+        "n": 10,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.009629384773029933
+      },
+      {
+        "scope": "population",
+        "label": "Lahu",
+        "n": 10,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.004204940520847897
+      },
+      {
+        "scope": "population",
+        "label": "Makrani",
+        "n": 25,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.06438759893500555
+      },
+      {
+        "scope": "population",
+        "label": "Makrani",
+        "n": 25,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.050850181480731386
+      },
+      {
+        "scope": "population",
+        "label": "Makrani",
+        "n": 25,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.044960833446942815
+      },
+      {
+        "scope": "population",
+        "label": "Makrani",
+        "n": 25,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.04280128422965942
+      },
+      {
+        "scope": "population",
+        "label": "Makrani",
+        "n": 25,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.035987764283936234
+      },
+      {
+        "scope": "population",
+        "label": "Makrani",
+        "n": 25,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.02663911387120963
+      },
+      {
+        "scope": "population",
+        "label": "Mandenka",
+        "n": 24,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.015247929725506112
+      },
+      {
+        "scope": "population",
+        "label": "Mandenka",
+        "n": 24,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.009185800792796876
+      },
+      {
+        "scope": "population",
+        "label": "Mandenka",
+        "n": 24,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.006793152837822482
+      },
+      {
+        "scope": "population",
+        "label": "Mandenka",
+        "n": 24,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.005790895972777782
+      },
+      {
+        "scope": "population",
+        "label": "Mandenka",
+        "n": 24,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.00446719455383027
+      },
+      {
+        "scope": "population",
+        "label": "Mandenka",
+        "n": 24,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.003373329912341833
+      },
+      {
+        "scope": "population",
+        "label": "Maya",
+        "n": 25,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.09135134000798256
+      },
+      {
+        "scope": "population",
+        "label": "Maya",
+        "n": 25,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.0426144174800073
+      },
+      {
+        "scope": "population",
+        "label": "Maya",
+        "n": 25,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.021508542753395147
+      },
+      {
+        "scope": "population",
+        "label": "Maya",
+        "n": 25,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.012329130696899884
+      },
+      {
+        "scope": "population",
+        "label": "Maya",
+        "n": 25,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.004366831382378391
+      },
+      {
+        "scope": "population",
+        "label": "Maya",
+        "n": 25,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0028085545020748053
+      },
+      {
+        "scope": "population",
+        "label": "Mbuti_HG",
+        "n": 15,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.031096663156287
+      },
+      {
+        "scope": "population",
+        "label": "Mbuti_HG",
+        "n": 15,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.020716687676540457
+      },
+      {
+        "scope": "population",
+        "label": "Mbuti_HG",
+        "n": 15,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.01543720623393537
+      },
+      {
+        "scope": "population",
+        "label": "Mbuti_HG",
+        "n": 15,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.012366251653071637
+      },
+      {
+        "scope": "population",
+        "label": "Mbuti_HG",
+        "n": 15,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.006533681427187929
+      },
+      {
+        "scope": "population",
+        "label": "Mbuti_HG",
+        "n": 15,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0025441018500987136
+      },
+      {
+        "scope": "population",
+        "label": "Miaozu",
+        "n": 10,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.053238921185166835
+      },
+      {
+        "scope": "population",
+        "label": "Miaozu",
+        "n": 10,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.025874793061180512
+      },
+      {
+        "scope": "population",
+        "label": "Miaozu",
+        "n": 10,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.014228585731443994
+      },
+      {
+        "scope": "population",
+        "label": "Miaozu",
+        "n": 10,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.010472360822927396
+      },
+      {
+        "scope": "population",
+        "label": "Miaozu",
+        "n": 10,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0049326389018823176
+      },
+      {
+        "scope": "population",
+        "label": "Miaozu",
+        "n": 10,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.001976633785617949
+      },
+      {
+        "scope": "population",
+        "label": "Mongola",
+        "n": 10,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.036534473413675626
+      },
+      {
+        "scope": "population",
+        "label": "Mongola",
+        "n": 10,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.012183040160620131
+      },
+      {
+        "scope": "population",
+        "label": "Mongola",
+        "n": 10,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.004226577589020481
+      },
+      {
+        "scope": "population",
+        "label": "Mongola",
+        "n": 10,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.0018219352718636666
+      },
+      {
+        "scope": "population",
+        "label": "Mongola",
+        "n": 10,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0
+      },
+      {
+        "scope": "population",
+        "label": "Mongola",
+        "n": 10,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0
+      },
+      {
+        "scope": "population",
+        "label": "Mozabite",
+        "n": 30,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.04134863071950869
+      },
+      {
+        "scope": "population",
+        "label": "Mozabite",
+        "n": 30,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.02830016412678652
+      },
+      {
+        "scope": "population",
+        "label": "Mozabite",
+        "n": 30,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.02272223622827462
+      },
+      {
+        "scope": "population",
+        "label": "Mozabite",
+        "n": 30,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.020111872822497344
+      },
+      {
+        "scope": "population",
+        "label": "Mozabite",
+        "n": 30,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.010155561535084921
+      },
+      {
+        "scope": "population",
+        "label": "Mozabite",
+        "n": 30,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.004938342506589971
+      },
+      {
+        "scope": "population",
+        "label": "NAN_Melanesian",
+        "n": 19,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.10471546823105221
+      },
+      {
+        "scope": "population",
+        "label": "NAN_Melanesian",
+        "n": 19,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.05219937165319305
+      },
+      {
+        "scope": "population",
+        "label": "NAN_Melanesian",
+        "n": 19,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.028502564228408443
+      },
+      {
+        "scope": "population",
+        "label": "NAN_Melanesian",
+        "n": 19,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.017337187786276773
+      },
+      {
+        "scope": "population",
+        "label": "NAN_Melanesian",
+        "n": 19,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.004604554021105591
+      },
+      {
+        "scope": "population",
+        "label": "NAN_Melanesian",
+        "n": 19,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.002296466545030192
+      },
+      {
+        "scope": "population",
+        "label": "Naxi",
+        "n": 9,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.04869134609930423
+      },
+      {
+        "scope": "population",
+        "label": "Naxi",
+        "n": 9,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.02168643807220153
+      },
+      {
+        "scope": "population",
+        "label": "Naxi",
+        "n": 9,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.010104720826935892
+      },
+      {
+        "scope": "population",
+        "label": "Naxi",
+        "n": 9,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.004503844560845925
+      },
+      {
+        "scope": "population",
+        "label": "Naxi",
+        "n": 9,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0014535939947467027
+      },
+      {
+        "scope": "population",
+        "label": "Naxi",
+        "n": 9,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.000954482441897761
+      },
+      {
+        "scope": "population",
+        "label": "North_Italian",
+        "n": 13,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.03555897535281077
+      },
+      {
+        "scope": "population",
+        "label": "North_Italian",
+        "n": 13,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.01849162593877223
+      },
+      {
+        "scope": "population",
+        "label": "North_Italian",
+        "n": 13,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.012718860363252303
+      },
+      {
+        "scope": "population",
+        "label": "North_Italian",
+        "n": 13,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.010237307335863415
+      },
+      {
+        "scope": "population",
+        "label": "North_Italian",
+        "n": 13,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.008766456920263368
+      },
+      {
+        "scope": "population",
+        "label": "North_Italian",
+        "n": 13,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.007354474153671372
+      },
+      {
+        "scope": "population",
+        "label": "Orcadian",
+        "n": 16,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.033144416746375346
+      },
+      {
+        "scope": "population",
+        "label": "Orcadian",
+        "n": 16,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.014378712942566964
+      },
+      {
+        "scope": "population",
+        "label": "Orcadian",
+        "n": 16,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.008025772658281976
+      },
+      {
+        "scope": "population",
+        "label": "Orcadian",
+        "n": 16,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.005519479714522064
+      },
+      {
+        "scope": "population",
+        "label": "Orcadian",
+        "n": 16,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.002688193487934412
+      },
+      {
+        "scope": "population",
+        "label": "Orcadian",
+        "n": 16,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0012720102682754187
+      },
+      {
+        "scope": "population",
+        "label": "Oroqen",
+        "n": 10,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.049835201707145185
+      },
+      {
+        "scope": "population",
+        "label": "Oroqen",
+        "n": 10,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.02274531333266917
+      },
+      {
+        "scope": "population",
+        "label": "Oroqen",
+        "n": 10,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.012200657811594861
+      },
+      {
+        "scope": "population",
+        "label": "Oroqen",
+        "n": 10,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.008157265711697203
+      },
+      {
+        "scope": "population",
+        "label": "Oroqen",
+        "n": 10,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0028588737405766274
+      },
+      {
+        "scope": "population",
+        "label": "Oroqen",
+        "n": 10,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0016714158304841152
+      },
+      {
+        "scope": "population",
+        "label": "Palestinian",
+        "n": 51,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.03876949132208978
+      },
+      {
+        "scope": "population",
+        "label": "Palestinian",
+        "n": 51,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.02535391150936688
+      },
+      {
+        "scope": "population",
+        "label": "Palestinian",
+        "n": 51,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.02059148014761554
+      },
+      {
+        "scope": "population",
+        "label": "Palestinian",
+        "n": 51,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.018826380950746714
+      },
+      {
+        "scope": "population",
+        "label": "Palestinian",
+        "n": 51,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.015485851155673656
+      },
+      {
+        "scope": "population",
+        "label": "Palestinian",
+        "n": 51,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.011001408952570804
+      },
+      {
+        "scope": "population",
+        "label": "Papuan",
+        "n": 17,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.12442397564692488
+      },
+      {
+        "scope": "population",
+        "label": "Papuan",
+        "n": 17,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.06385014039156353
+      },
+      {
+        "scope": "population",
+        "label": "Papuan",
+        "n": 17,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.03721244125937242
+      },
+      {
+        "scope": "population",
+        "label": "Papuan",
+        "n": 17,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.026264325471846334
+      },
+      {
+        "scope": "population",
+        "label": "Papuan",
+        "n": 17,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.009209760911875694
+      },
+      {
+        "scope": "population",
+        "label": "Papuan",
+        "n": 17,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.003151414510608008
+      },
+      {
+        "scope": "population",
+        "label": "Pathan",
+        "n": 23,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.05031914868927046
+      },
+      {
+        "scope": "population",
+        "label": "Pathan",
+        "n": 23,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.03669932306064237
+      },
+      {
+        "scope": "population",
+        "label": "Pathan",
+        "n": 23,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.03181425415845108
+      },
+      {
+        "scope": "population",
+        "label": "Pathan",
+        "n": 23,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.030008544533155837
+      },
+      {
+        "scope": "population",
+        "label": "Pathan",
+        "n": 23,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.025910232736496553
+      },
+      {
+        "scope": "population",
+        "label": "Pathan",
+        "n": 23,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.020711705635039507
+      },
+      {
+        "scope": "population",
+        "label": "Pima",
+        "n": 25,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.16385862064278975
+      },
+      {
+        "scope": "population",
+        "label": "Pima",
+        "n": 25,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.10958994259336206
+      },
+      {
+        "scope": "population",
+        "label": "Pima",
+        "n": 25,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.08503926486822207
+      },
+      {
+        "scope": "population",
+        "label": "Pima",
+        "n": 25,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.07398890179276445
+      },
+      {
+        "scope": "population",
+        "label": "Pima",
+        "n": 25,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.05557489590129793
+      },
+      {
+        "scope": "population",
+        "label": "Pima",
+        "n": 25,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.03833400572117487
+      },
+      {
+        "scope": "population",
+        "label": "Russian",
+        "n": 25,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.030852164604762446
+      },
+      {
+        "scope": "population",
+        "label": "Russian",
+        "n": 25,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.01283532644079166
+      },
+      {
+        "scope": "population",
+        "label": "Russian",
+        "n": 25,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.006419077855904212
+      },
+      {
+        "scope": "population",
+        "label": "Russian",
+        "n": 25,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.00402128916889203
+      },
+      {
+        "scope": "population",
+        "label": "Russian",
+        "n": 25,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.001526508793152046
+      },
+      {
+        "scope": "population",
+        "label": "Russian",
+        "n": 25,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0009958335127614156
+      },
+      {
+        "scope": "population",
+        "label": "San",
+        "n": 6,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.034042285003680055
+      },
+      {
+        "scope": "population",
+        "label": "San",
+        "n": 6,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.02545987121535526
+      },
+      {
+        "scope": "population",
+        "label": "San",
+        "n": 6,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.0195312499595821
+      },
+      {
+        "scope": "population",
+        "label": "San",
+        "n": 6,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.01660123233737991
+      },
+      {
+        "scope": "population",
+        "label": "San",
+        "n": 6,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.008486528172557767
+      },
+      {
+        "scope": "population",
+        "label": "San",
+        "n": 6,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.00411124984594197
+      },
+      {
+        "scope": "population",
+        "label": "Sardinian",
+        "n": 28,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.04194103193367353
+      },
+      {
+        "scope": "population",
+        "label": "Sardinian",
+        "n": 28,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.021045049888132893
+      },
+      {
+        "scope": "population",
+        "label": "Sardinian",
+        "n": 28,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.013401513753619669
+      },
+      {
+        "scope": "population",
+        "label": "Sardinian",
+        "n": 28,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.010806744663988229
+      },
+      {
+        "scope": "population",
+        "label": "Sardinian",
+        "n": 28,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.005802904181720814
+      },
+      {
+        "scope": "population",
+        "label": "Sardinian",
+        "n": 28,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.002798096056175888
+      },
+      {
+        "scope": "population",
+        "label": "She",
+        "n": 10,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.05318365039805982
+      },
+      {
+        "scope": "population",
+        "label": "She",
+        "n": 10,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.02536744521880708
+      },
+      {
+        "scope": "population",
+        "label": "She",
+        "n": 10,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.015099609875170204
+      },
+      {
+        "scope": "population",
+        "label": "She",
+        "n": 10,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.01128821345994815
+      },
+      {
+        "scope": "population",
+        "label": "She",
+        "n": 10,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.005950525757759681
+      },
+      {
+        "scope": "population",
+        "label": "She",
+        "n": 10,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0022274811912624906
+      },
+      {
+        "scope": "population",
+        "label": "Sindhi",
+        "n": 25,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.048209278951219785
+      },
+      {
+        "scope": "population",
+        "label": "Sindhi",
+        "n": 25,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.03492561353337473
+      },
+      {
+        "scope": "population",
+        "label": "Sindhi",
+        "n": 25,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.030223165792960627
+      },
+      {
+        "scope": "population",
+        "label": "Sindhi",
+        "n": 25,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.027907494316043495
+      },
+      {
+        "scope": "population",
+        "label": "Sindhi",
+        "n": 25,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.022030481795131816
+      },
+      {
+        "scope": "population",
+        "label": "Sindhi",
+        "n": 25,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.015833734664374
+      },
+      {
+        "scope": "population",
+        "label": "Surui",
+        "n": 21,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.25247656461086465
+      },
+      {
+        "scope": "population",
+        "label": "Surui",
+        "n": 21,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.19385760856156478
+      },
+      {
+        "scope": "population",
+        "label": "Surui",
+        "n": 21,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.16802775044424043
+      },
+      {
+        "scope": "population",
+        "label": "Surui",
+        "n": 21,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.15361180846677663
+      },
+      {
+        "scope": "population",
+        "label": "Surui",
+        "n": 21,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.12296446583600489
+      },
+      {
+        "scope": "population",
+        "label": "Surui",
+        "n": 21,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.09422115548653494
+      },
+      {
+        "scope": "population",
+        "label": "Tu",
+        "n": 10,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.038487413721494154
+      },
+      {
+        "scope": "population",
+        "label": "Tu",
+        "n": 10,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.013570893976518086
+      },
+      {
+        "scope": "population",
+        "label": "Tu",
+        "n": 10,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.005035936745825393
+      },
+      {
+        "scope": "population",
+        "label": "Tu",
+        "n": 10,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.002480583286296928
+      },
+      {
+        "scope": "population",
+        "label": "Tu",
+        "n": 10,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0008432211972123774
+      },
+      {
+        "scope": "population",
+        "label": "Tu",
+        "n": 10,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0008432211972123774
+      },
+      {
+        "scope": "population",
+        "label": "Tujia",
+        "n": 10,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.052471759041711155
+      },
+      {
+        "scope": "population",
+        "label": "Tujia",
+        "n": 10,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.025795716741225484
+      },
+      {
+        "scope": "population",
+        "label": "Tujia",
+        "n": 10,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.016429904367713986
+      },
+      {
+        "scope": "population",
+        "label": "Tujia",
+        "n": 10,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.014072535010732546
+      },
+      {
+        "scope": "population",
+        "label": "Tujia",
+        "n": 10,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.011645946633528598
+      },
+      {
+        "scope": "population",
+        "label": "Tujia",
+        "n": 10,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.011164563789263376
+      },
+      {
+        "scope": "population",
+        "label": "Tuscan",
+        "n": 8,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.02769939759187229
+      },
+      {
+        "scope": "population",
+        "label": "Tuscan",
+        "n": 8,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.010899718582011046
+      },
+      {
+        "scope": "population",
+        "label": "Tuscan",
+        "n": 8,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.005653787205538887
+      },
+      {
+        "scope": "population",
+        "label": "Tuscan",
+        "n": 8,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.003908666227305175
+      },
+      {
+        "scope": "population",
+        "label": "Tuscan",
+        "n": 8,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.002746337206177899
+      },
+      {
+        "scope": "population",
+        "label": "Tuscan",
+        "n": 8,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0019365956830260456
+      },
+      {
+        "scope": "population",
+        "label": "Uygur",
+        "n": 10,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.023102177510294888
+      },
+      {
+        "scope": "population",
+        "label": "Uygur",
+        "n": 10,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.009198774003252336
+      },
+      {
+        "scope": "population",
+        "label": "Uygur",
+        "n": 10,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.004799093842520414
+      },
+      {
+        "scope": "population",
+        "label": "Uygur",
+        "n": 10,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.00361398113569681
+      },
+      {
+        "scope": "population",
+        "label": "Uygur",
+        "n": 10,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0022943080151377384
+      },
+      {
+        "scope": "population",
+        "label": "Uygur",
+        "n": 10,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0015780710970826034
+      },
+      {
+        "scope": "population",
+        "label": "Xibo",
+        "n": 9,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.037585525301810224
+      },
+      {
+        "scope": "population",
+        "label": "Xibo",
+        "n": 9,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.014292334222667779
+      },
+      {
+        "scope": "population",
+        "label": "Xibo",
+        "n": 9,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.00555456572943412
+      },
+      {
+        "scope": "population",
+        "label": "Xibo",
+        "n": 9,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.0024526570458667063
+      },
+      {
+        "scope": "population",
+        "label": "Xibo",
+        "n": 9,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0004932060401623438
+      },
+      {
+        "scope": "population",
+        "label": "Xibo",
+        "n": 9,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0
+      },
+      {
+        "scope": "population",
+        "label": "Yakut",
+        "n": 25,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.06014408309044006
+      },
+      {
+        "scope": "population",
+        "label": "Yakut",
+        "n": 25,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.03459298886389995
+      },
+      {
+        "scope": "population",
+        "label": "Yakut",
+        "n": 25,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.022682994822855237
+      },
+      {
+        "scope": "population",
+        "label": "Yakut",
+        "n": 25,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.017374464449875483
+      },
+      {
+        "scope": "population",
+        "label": "Yakut",
+        "n": 25,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.008074628452052465
+      },
+      {
+        "scope": "population",
+        "label": "Yakut",
+        "n": 25,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0018290016706021938
+      },
+      {
+        "scope": "population",
+        "label": "Yizu",
+        "n": 10,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.048437316844134805
+      },
+      {
+        "scope": "population",
+        "label": "Yizu",
+        "n": 10,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.02112200510829896
+      },
+      {
+        "scope": "population",
+        "label": "Yizu",
+        "n": 10,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.010434960135587193
+      },
+      {
+        "scope": "population",
+        "label": "Yizu",
+        "n": 10,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.007030617288840073
+      },
+      {
+        "scope": "population",
+        "label": "Yizu",
+        "n": 10,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.002709654693315785
+      },
+      {
+        "scope": "population",
+        "label": "Yizu",
+        "n": 10,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0013383658923840497
+      },
+      {
+        "scope": "population",
+        "label": "Yoruba",
+        "n": 24,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.013217446167660248
+      },
+      {
+        "scope": "population",
+        "label": "Yoruba",
+        "n": 24,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.00697921867738078
+      },
+      {
+        "scope": "population",
+        "label": "Yoruba",
+        "n": 24,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.004078950815076156
+      },
+      {
+        "scope": "population",
+        "label": "Yoruba",
+        "n": 24,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.0028377716469295115
+      },
+      {
+        "scope": "population",
+        "label": "Yoruba",
+        "n": 24,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.001091717186897327
+      },
+      {
+        "scope": "population",
+        "label": "Yoruba",
+        "n": 24,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0008818282733699875
+      },
+      {
+        "scope": "origin",
+        "label": "Algeria_(Mzab)",
+        "n": 30,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.04134863071950869
+      },
+      {
+        "scope": "origin",
+        "label": "Algeria_(Mzab)",
+        "n": 30,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.02830016412678652
+      },
+      {
+        "scope": "origin",
+        "label": "Algeria_(Mzab)",
+        "n": 30,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.02272223622827462
+      },
+      {
+        "scope": "origin",
+        "label": "Algeria_(Mzab)",
+        "n": 30,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.020111872822497344
+      },
+      {
+        "scope": "origin",
+        "label": "Algeria_(Mzab)",
+        "n": 30,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.010155561535084921
+      },
+      {
+        "scope": "origin",
+        "label": "Algeria_(Mzab)",
+        "n": 30,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.004938342506589971
+      },
+      {
+        "scope": "origin",
+        "label": "Bougainville",
+        "n": 19,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.10471546823105221
+      },
+      {
+        "scope": "origin",
+        "label": "Bougainville",
+        "n": 19,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.05219937165319305
+      },
+      {
+        "scope": "origin",
+        "label": "Bougainville",
+        "n": 19,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.028502564228408443
+      },
+      {
+        "scope": "origin",
+        "label": "Bougainville",
+        "n": 19,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.017337187786276773
+      },
+      {
+        "scope": "origin",
+        "label": "Bougainville",
+        "n": 19,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.004604554021105591
+      },
+      {
+        "scope": "origin",
+        "label": "Bougainville",
+        "n": 19,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.002296466545030192
+      },
+      {
+        "scope": "origin",
+        "label": "Brazil",
+        "n": 45,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.22780898709412156
+      },
+      {
+        "scope": "origin",
+        "label": "Brazil",
+        "n": 45,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.16735922723911195
+      },
+      {
+        "scope": "origin",
+        "label": "Brazil",
+        "n": 45,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.1397443644478142
+      },
+      {
+        "scope": "origin",
+        "label": "Brazil",
+        "n": 45,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.12527748874656341
+      },
+      {
+        "scope": "origin",
+        "label": "Brazil",
+        "n": 45,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.09632519283659159
+      },
+      {
+        "scope": "origin",
+        "label": "Brazil",
+        "n": 45,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.07147426590887662
+      },
+      {
+        "scope": "origin",
+        "label": "Cambodia",
+        "n": 11,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.04039581213753679
+      },
+      {
+        "scope": "origin",
+        "label": "Cambodia",
+        "n": 11,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.016408501271299655
+      },
+      {
+        "scope": "origin",
+        "label": "Cambodia",
+        "n": 11,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.007456915986895013
+      },
+      {
+        "scope": "origin",
+        "label": "Cambodia",
+        "n": 11,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.004346925188138681
+      },
+      {
+        "scope": "origin",
+        "label": "Cambodia",
+        "n": 11,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0010551080657172523
+      },
+      {
+        "scope": "origin",
+        "label": "Cambodia",
+        "n": 11,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0006358453882020164
+      },
+      {
+        "scope": "origin",
+        "label": "Central_African_Republic",
+        "n": 32,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.02714692166322284
+      },
+      {
+        "scope": "origin",
+        "label": "Central_African_Republic",
+        "n": 32,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.021192666130966074
+      },
+      {
+        "scope": "origin",
+        "label": "Central_African_Republic",
+        "n": 32,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.017209249601277486
+      },
+      {
+        "scope": "origin",
+        "label": "Central_African_Republic",
+        "n": 32,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.0143518337202489
+      },
+      {
+        "scope": "origin",
+        "label": "Central_African_Republic",
+        "n": 32,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.006744300420763467
+      },
+      {
+        "scope": "origin",
+        "label": "Central_African_Republic",
+        "n": 32,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0022818043896182605
+      },
+      {
+        "scope": "origin",
+        "label": "China",
+        "n": 180,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.04572893452747547
+      },
+      {
+        "scope": "origin",
+        "label": "China",
+        "n": 180,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.019483221522629227
+      },
+      {
+        "scope": "origin",
+        "label": "China",
+        "n": 180,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.00973000026296546
+      },
+      {
+        "scope": "origin",
+        "label": "China",
+        "n": 180,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.006376603141377136
+      },
+      {
+        "scope": "origin",
+        "label": "China",
+        "n": 180,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.003042523841343602
+      },
+      {
+        "scope": "origin",
+        "label": "China",
+        "n": 180,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.001910323159667345
+      },
+      {
+        "scope": "origin",
+        "label": "Colombia",
+        "n": 13,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.15010144782508214
+      },
+      {
+        "scope": "origin",
+        "label": "Colombia",
+        "n": 13,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.09057405466466256
+      },
+      {
+        "scope": "origin",
+        "label": "Colombia",
+        "n": 13,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.06480456624614508
+      },
+      {
+        "scope": "origin",
+        "label": "Colombia",
+        "n": 13,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.05214593518547535
+      },
+      {
+        "scope": "origin",
+        "label": "Colombia",
+        "n": 13,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.03669343930506351
+      },
+      {
+        "scope": "origin",
+        "label": "Colombia",
+        "n": 13,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.026492891505252317
+      },
+      {
+        "scope": "origin",
+        "label": "Democratic_Republic_of_Congo",
+        "n": 15,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.031096663156287
+      },
+      {
+        "scope": "origin",
+        "label": "Democratic_Republic_of_Congo",
+        "n": 15,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.020716687676540457
+      },
+      {
+        "scope": "origin",
+        "label": "Democratic_Republic_of_Congo",
+        "n": 15,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.01543720623393537
+      },
+      {
+        "scope": "origin",
+        "label": "Democratic_Republic_of_Congo",
+        "n": 15,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.012366251653071637
+      },
+      {
+        "scope": "origin",
+        "label": "Democratic_Republic_of_Congo",
+        "n": 15,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.006533681427187929
+      },
+      {
+        "scope": "origin",
+        "label": "Democratic_Republic_of_Congo",
+        "n": 15,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0025441018500987136
+      },
+      {
+        "scope": "origin",
+        "label": "France",
+        "n": 53,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.03677479258493717
+      },
+      {
+        "scope": "origin",
+        "label": "France",
+        "n": 53,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.017412450129508532
+      },
+      {
+        "scope": "origin",
+        "label": "France",
+        "n": 53,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.010200971551791014
+      },
+      {
+        "scope": "origin",
+        "label": "France",
+        "n": 53,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.0073862516126880235
+      },
+      {
+        "scope": "origin",
+        "label": "France",
+        "n": 53,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0033348810662733883
+      },
+      {
+        "scope": "origin",
+        "label": "France",
+        "n": 53,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0019993649160513255
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Carmel)",
+        "n": 47,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.058222636667531406
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Carmel)",
+        "n": 47,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.04266007708212798
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Carmel)",
+        "n": 47,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.037033520858011204
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Carmel)",
+        "n": 47,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.034751249840407956
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Carmel)",
+        "n": 47,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.028276242205953317
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Carmel)",
+        "n": 47,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0207638319776805
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Central)",
+        "n": 51,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.03876949132208978
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Central)",
+        "n": 51,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.02535391150936688
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Central)",
+        "n": 51,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.02059148014761554
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Central)",
+        "n": 51,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.018826380950746714
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Central)",
+        "n": 51,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.015485851155673656
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Central)",
+        "n": 51,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.011001408952570804
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Negev)",
+        "n": 48,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.06462163546237872
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Negev)",
+        "n": 48,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.04940071697103491
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Negev)",
+        "n": 48,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.04279452397418557
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Negev)",
+        "n": 48,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.03933261465509567
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Negev)",
+        "n": 48,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.02997506048634704
+      },
+      {
+        "scope": "origin",
+        "label": "Israel_(Negev)",
+        "n": 48,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.020311322742341823
+      },
+      {
+        "scope": "origin",
+        "label": "Italy",
+        "n": 36,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.03877622430216214
+      },
+      {
+        "scope": "origin",
+        "label": "Italy",
+        "n": 36,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.01879053182010582
+      },
+      {
+        "scope": "origin",
+        "label": "Italy",
+        "n": 36,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.011679796742935051
+      },
+      {
+        "scope": "origin",
+        "label": "Italy",
+        "n": 36,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.009273838344725326
+      },
+      {
+        "scope": "origin",
+        "label": "Italy",
+        "n": 36,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.00512366707604461
+      },
+      {
+        "scope": "origin",
+        "label": "Italy",
+        "n": 36,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0026066515288092566
+      },
+      {
+        "scope": "origin",
+        "label": "Italy_(Bergamo)",
+        "n": 13,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.03555897535281077
+      },
+      {
+        "scope": "origin",
+        "label": "Italy_(Bergamo)",
+        "n": 13,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.01849162593877223
+      },
+      {
+        "scope": "origin",
+        "label": "Italy_(Bergamo)",
+        "n": 13,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.012718860363252303
+      },
+      {
+        "scope": "origin",
+        "label": "Italy_(Bergamo)",
+        "n": 13,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.010237307335863415
+      },
+      {
+        "scope": "origin",
+        "label": "Italy_(Bergamo)",
+        "n": 13,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.008766456920263368
+      },
+      {
+        "scope": "origin",
+        "label": "Italy_(Bergamo)",
+        "n": 13,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.007354474153671372
+      },
+      {
+        "scope": "origin",
+        "label": "Japan",
+        "n": 29,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.052218696792697104
+      },
+      {
+        "scope": "origin",
+        "label": "Japan",
+        "n": 29,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.022582646461937073
+      },
+      {
+        "scope": "origin",
+        "label": "Japan",
+        "n": 29,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.010574779978730828
+      },
+      {
+        "scope": "origin",
+        "label": "Japan",
+        "n": 29,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.006124203963827953
+      },
+      {
+        "scope": "origin",
+        "label": "Japan",
+        "n": 29,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.003179640430602186
+      },
+      {
+        "scope": "origin",
+        "label": "Japan",
+        "n": 29,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.002226349528089886
+      },
+      {
+        "scope": "origin",
+        "label": "Kenya",
+        "n": 12,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.01391832450740301
+      },
+      {
+        "scope": "origin",
+        "label": "Kenya",
+        "n": 12,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.008792620610310822
+      },
+      {
+        "scope": "origin",
+        "label": "Kenya",
+        "n": 12,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.006556365376990389
+      },
+      {
+        "scope": "origin",
+        "label": "Kenya",
+        "n": 12,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.0051126288268203025
+      },
+      {
+        "scope": "origin",
+        "label": "Kenya",
+        "n": 12,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0026704033515136624
+      },
+      {
+        "scope": "origin",
+        "label": "Kenya",
+        "n": 12,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0013300027226577488
+      },
+      {
+        "scope": "origin",
+        "label": "Mexico",
+        "n": 50,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.12760498032538614
+      },
+      {
+        "scope": "origin",
+        "label": "Mexico",
+        "n": 50,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.07610218003668467
+      },
+      {
+        "scope": "origin",
+        "label": "Mexico",
+        "n": 50,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.053273903810808605
+      },
+      {
+        "scope": "origin",
+        "label": "Mexico",
+        "n": 50,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.04315901624483218
+      },
+      {
+        "scope": "origin",
+        "label": "Mexico",
+        "n": 50,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.029970863641838163
+      },
+      {
+        "scope": "origin",
+        "label": "Mexico",
+        "n": 50,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.020571280111624835
+      },
+      {
+        "scope": "origin",
+        "label": "Namibia",
+        "n": 6,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.034042285003680055
+      },
+      {
+        "scope": "origin",
+        "label": "Namibia",
+        "n": 6,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.02545987121535526
+      },
+      {
+        "scope": "origin",
+        "label": "Namibia",
+        "n": 6,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.0195312499595821
+      },
+      {
+        "scope": "origin",
+        "label": "Namibia",
+        "n": 6,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.01660123233737991
+      },
+      {
+        "scope": "origin",
+        "label": "Namibia",
+        "n": 6,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.008486528172557767
+      },
+      {
+        "scope": "origin",
+        "label": "Namibia",
+        "n": 6,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.00411124984594197
+      },
+      {
+        "scope": "origin",
+        "label": "New_Guinea",
+        "n": 17,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.12442397564692488
+      },
+      {
+        "scope": "origin",
+        "label": "New_Guinea",
+        "n": 17,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.06385014039156353
+      },
+      {
+        "scope": "origin",
+        "label": "New_Guinea",
+        "n": 17,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.03721244125937242
+      },
+      {
+        "scope": "origin",
+        "label": "New_Guinea",
+        "n": 17,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.026264325471846334
+      },
+      {
+        "scope": "origin",
+        "label": "New_Guinea",
+        "n": 17,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.009209760911875694
+      },
+      {
+        "scope": "origin",
+        "label": "New_Guinea",
+        "n": 17,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.003151414510608008
+      },
+      {
+        "scope": "origin",
+        "label": "Nigeria",
+        "n": 24,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.013217446167660248
+      },
+      {
+        "scope": "origin",
+        "label": "Nigeria",
+        "n": 24,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.00697921867738078
+      },
+      {
+        "scope": "origin",
+        "label": "Nigeria",
+        "n": 24,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.004078950815076156
+      },
+      {
+        "scope": "origin",
+        "label": "Nigeria",
+        "n": 24,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.0028377716469295115
+      },
+      {
+        "scope": "origin",
+        "label": "Nigeria",
+        "n": 24,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.001091717186897327
+      },
+      {
+        "scope": "origin",
+        "label": "Nigeria",
+        "n": 24,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0008818282733699875
+      },
+      {
+        "scope": "origin",
+        "label": "Orkney_Islands",
+        "n": 16,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.033144416746375346
+      },
+      {
+        "scope": "origin",
+        "label": "Orkney_Islands",
+        "n": 16,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.014378712942566964
+      },
+      {
+        "scope": "origin",
+        "label": "Orkney_Islands",
+        "n": 16,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.008025772658281976
+      },
+      {
+        "scope": "origin",
+        "label": "Orkney_Islands",
+        "n": 16,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.005519479714522064
+      },
+      {
+        "scope": "origin",
+        "label": "Orkney_Islands",
+        "n": 16,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.002688193487934412
+      },
+      {
+        "scope": "origin",
+        "label": "Orkney_Islands",
+        "n": 16,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0012720102682754187
+      },
+      {
+        "scope": "origin",
+        "label": "Pakistan",
+        "n": 197,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.054486412442499
+      },
+      {
+        "scope": "origin",
+        "label": "Pakistan",
+        "n": 197,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.03993121131757772
+      },
+      {
+        "scope": "origin",
+        "label": "Pakistan",
+        "n": 197,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.03403481190746922
+      },
+      {
+        "scope": "origin",
+        "label": "Pakistan",
+        "n": 197,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.03133828170266355
+      },
+      {
+        "scope": "origin",
+        "label": "Pakistan",
+        "n": 197,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.023979695046267648
+      },
+      {
+        "scope": "origin",
+        "label": "Pakistan",
+        "n": 197,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.016800944561159454
+      },
+      {
+        "scope": "origin",
+        "label": "Russia",
+        "n": 25,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.030852164604762446
+      },
+      {
+        "scope": "origin",
+        "label": "Russia",
+        "n": 25,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.01283532644079166
+      },
+      {
+        "scope": "origin",
+        "label": "Russia",
+        "n": 25,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.006419077855904212
+      },
+      {
+        "scope": "origin",
+        "label": "Russia",
+        "n": 25,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.00402128916889203
+      },
+      {
+        "scope": "origin",
+        "label": "Russia",
+        "n": 25,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.001526508793152046
+      },
+      {
+        "scope": "origin",
+        "label": "Russia",
+        "n": 25,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0009958335127614156
+      },
+      {
+        "scope": "origin",
+        "label": "Russia_Caucasus",
+        "n": 17,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.029974859734008995
+      },
+      {
+        "scope": "origin",
+        "label": "Russia_Caucasus",
+        "n": 17,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.01357485977197976
+      },
+      {
+        "scope": "origin",
+        "label": "Russia_Caucasus",
+        "n": 17,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.008385045907594039
+      },
+      {
+        "scope": "origin",
+        "label": "Russia_Caucasus",
+        "n": 17,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.006151814256601095
+      },
+      {
+        "scope": "origin",
+        "label": "Russia_Caucasus",
+        "n": 17,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0034782012202487396
+      },
+      {
+        "scope": "origin",
+        "label": "Russia_Caucasus",
+        "n": 17,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0026779097131813478
+      },
+      {
+        "scope": "origin",
+        "label": "Senegal",
+        "n": 24,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.015247929725506112
+      },
+      {
+        "scope": "origin",
+        "label": "Senegal",
+        "n": 24,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.009185800792796876
+      },
+      {
+        "scope": "origin",
+        "label": "Senegal",
+        "n": 24,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.006793152837822482
+      },
+      {
+        "scope": "origin",
+        "label": "Senegal",
+        "n": 24,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.005790895972777782
+      },
+      {
+        "scope": "origin",
+        "label": "Senegal",
+        "n": 24,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.00446719455383027
+      },
+      {
+        "scope": "origin",
+        "label": "Senegal",
+        "n": 24,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.003373329912341833
+      },
+      {
+        "scope": "origin",
+        "label": "Siberia",
+        "n": 25,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.06014408309044006
+      },
+      {
+        "scope": "origin",
+        "label": "Siberia",
+        "n": 25,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.03459298886389995
+      },
+      {
+        "scope": "origin",
+        "label": "Siberia",
+        "n": 25,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.022682994822855237
+      },
+      {
+        "scope": "origin",
+        "label": "Siberia",
+        "n": 25,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.017374464449875483
+      },
+      {
+        "scope": "origin",
+        "label": "Siberia",
+        "n": 25,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.008074628452052465
+      },
+      {
+        "scope": "origin",
+        "label": "Siberia",
+        "n": 25,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0018290016706021938
+      },
+      {
+        "scope": "origin",
+        "label": "South_Africa",
+        "n": 8,
+        "bp": 500000,
+        "strict": false,
+        "value": 0.019951293233172972
+      },
+      {
+        "scope": "origin",
+        "label": "South_Africa",
+        "n": 8,
+        "bp": 1000000,
+        "strict": false,
+        "value": 0.013419609962721114
+      },
+      {
+        "scope": "origin",
+        "label": "South_Africa",
+        "n": 8,
+        "bp": 1500000,
+        "strict": false,
+        "value": 0.009795565014516016
+      },
+      {
+        "scope": "origin",
+        "label": "South_Africa",
+        "n": 8,
+        "bp": 2000000,
+        "strict": false,
+        "value": 0.007046231401817142
+      },
+      {
+        "scope": "origin",
+        "label": "South_Africa",
+        "n": 8,
+        "bp": 5000000,
+        "strict": false,
+        "value": 0.0033123482566602604
+      },
+      {
+        "scope": "origin",
+        "label": "South_Africa",
+        "n": 8,
+        "bp": 10000000,
+        "strict": false,
+        "value": 0.0013162690831681335
+      }
+    ]
+  }
+]

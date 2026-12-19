@@ -7,6 +7,8 @@
       "**/*.json",
       "!**/package-lock.json",
       "!**/fonts.json",
+      "!**/experiments.json",
+      "!!**/public/experiments",
       "!!**/node_modules",
       "!!**/dist",
       "!!**/reports-dist",
@@ -19,29 +21,50 @@
     ]
   },
   "formatter": {
+    "enabled": true,
     "indentStyle": "space",
-    "lineWidth": 110,
-    "lineEnding": "lf"
+    "indentWidth": 2,
+    "lineWidth": 80,
+    "lineEnding": "lf",
+    "bracketSpacing": true
   },
   "javascript": {
     "formatter": {
       "quoteStyle": "single",
-      "trailingCommas": "none",
-      "arrowParentheses": "asNeeded"
+      "quoteProperties": "asNeeded",
+      "trailingCommas": "all",
+      "semicolons": "always",
+      "arrowParentheses": "always",
+      "bracketSpacing": true
     }
   },
   "html": {
     "experimentalFullSupportEnabled": true
   },
   "linter": {
+    "enabled": true,
     "rules": {
       "preset": "recommended",
       "style": {
-        "useBlockStatements": "error"
+        "useBlockStatements": "error",
+        "useSingleVarDeclarator": "error",
+        "useConsistentBuiltinInstantiation": "error",
+        "useConst": "error",
+        "useNodejsImportProtocol": "error"
       }
     }
   },
   "overrides": [
+    {
+      "includes": ["**/*.ts"],
+      "linter": {
+        "rules": {
+          "nursery": {
+            "useExplicitType": "warn"
+          }
+        }
+      }
+    },
     {
       "includes": ["**/*.svelte"],
       "formatter": {

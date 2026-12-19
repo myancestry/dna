@@ -351,3 +351,20 @@
     }
   }
 }
+
+.build-check,
+.chip-select {
+  display: grid;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.chip-select select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  color: var(--ink);
+  padding: 8px;
+  border-radius: 8px;
+}

@@ -49,6 +49,7 @@ jobs:
 
   deploy:
     needs: package
+    if: ${{ !cancelled() && needs.package.result == 'success' }}
 
     concurrency:
       group: mydna-pages

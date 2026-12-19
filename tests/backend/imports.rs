@@ -1,14 +1,14 @@
 use std::{io::Cursor, num::NonZeroU64};
 
-use dna_roh_core::{
+use free_dna_core::{
     Result,
     import::{
         ColumnMapping, Delimiter, ImportOptions, SampleSelection, call, locus, prepare_text,
         read_text,
     },
     model::{
-        Assembly, Autosome, CallCoding, Dataset, DatasetBuilder, InputFormat, Rejection, SampleId,
-        Source,
+        Assembly, Autosome, CallCoding, Dataset, DatasetBuilder, InputFormat, MarkerId, Rejection,
+        SampleId, Source,
     },
     units::{BasePairCount, InputByteLimit, Position, SnpDensity},
 };
@@ -18,26 +18,39 @@ fn read(input: &str, format: InputFormat, options: ImportOptions) -> Result<Data
     read_text(Box::new(Cursor::new(input.as_bytes().to_vec())), format, &options, &mut builder)?;
     Ok(builder.finish())
 }
+
 fn table(input: &str) -> Result<Dataset> {
     prepare_text(input.as_bytes().to_vec(), "calls.txt", Assembly::Unknown)
 }
+
 fn genotypes(data: &Dataset) -> Vec<String> {
     data.snps().iter().map(|s| s.genotype.to_string()).collect()
 }
 
 #[test]
 fn mixed_tables_normalise_and_remove_conflicts_permanently() {
-    let data=table("\u{feff}\n# genome build GRCh38\n# sample: X\n# rsid\tchromosome\tposition\tgenotype\nr1\t1\t5\tTA\nr1\t1\t5\tAT\nr2\t1\t4\tCC\nr3\t1\t4\tAC\nr4\t1\t4\tCC\nr5\t1\t6\t--\nr6\tX\t8\tTT\nr7\t2\t0\tAA\nr8\t1\t10\tA\nr9\t2\t77\tD/I\n").unwrap();
+    let data = table(
+        "\u{feff}\n# genome build GRCh38\n# sample: X\n# rsid\tchromosome\tposition\tgenotype\nr1\t1\t5\tTA\nr1\t1\t5\tAT\nr2\t1\t4\tCC\nr3\t1\t4\tAC\nr4\t1\t4\tCC\nr5\t1\t6\t--\nr6\tX\t8\tTT\nr7\t2\t0\tAA\nr8\t1\t10\tA\nr9\t2\t77\tD/I\n",
+    )
+    .unwrap();
+
     assert_eq!(genotypes(&data), ["AT"]);
     assert_eq!(data.src().sample.as_ref().unwrap().as_str(), "X");
     assert_eq!(data.src().assembly, Assembly::GRCh38);
-    let s = data.stats();
+    let stats = data.stats();
+
     assert_eq!(
-        (s.records_seen, s.accepted_snps, s.duplicate_rows, s.conflicting_loci),
+        (stats.records_seen, stats.accepted_snps, stats.duplicate_rows, stats.conflicting_loci),
         (10, 1, 3, 1)
     );
     assert_eq!(
-        (s.missing_calls, s.non_autosomal, s.malformed, s.haploid_or_polyploid, s.non_snps),
+        (
+            stats.missing_calls,
+            stats.non_autosomal,
+            stats.malformed,
+            stats.haploid_or_polyploid,
+            stats.non_snps,
+        ),
         (1, 1, 1, 1, 1)
     );
 }
@@ -65,14 +78,22 @@ fn header_aliases_delimiters_and_inferred_layouts() {
 
 #[test]
 fn coding_selection_and_rejections_are_explicit() {
-    let d=table("chr,pos,gt,coding\n1,1,AT,bases\n1,2,42,numeric\n1,3,BA,assay\n1,4,K,iupac\n1,5,AA,bad\n1,6,,dna\n1,7\n1,8,55,numeric\n1,9,AX,ab\n1,10,BB,ab\n1,11,33,numeric").unwrap();
-    assert_eq!(genotypes(&d), ["AT", "2/4", "AB", "GT", "BB", "3/3"]);
-    assert_eq!((d.stats().encoded_calls, d.stats().malformed, d.stats().missing_calls), (4, 4, 1));
-    assert_eq!(d.snps().iter().filter(|s| s.genotype.is_homozygous()).count(), 2);
+    let dataset = table(
+        "chr,pos,gt,coding\n1,1,AT,bases\n1,2,42,numeric\n1,3,BA,assay\n1,4,K,iupac\n1,5,AA,bad\n1,6,,dna\n1,7\n1,8,55,numeric\n1,9,AX,ab\n1,10,BB,ab\n1,11,33,numeric",
+    )
+    .unwrap();
+
+    assert_eq!(genotypes(&dataset), ["AT", "2/4", "AB", "GT", "BB", "3/3"]);
+    assert_eq!(
+        (dataset.stats().encoded_calls, dataset.stats().malformed, dataset.stats().missing_calls),
+        (4, 4, 1)
+    );
+    assert_eq!(dataset.snps().iter().filter(|marker| marker.genotype.is_homozygous()).count(), 2);
     assert_eq!(call(&["A", "-"], CallCoding::Dna), Err(Rejection::Missing));
-    let s = locus("invalid marker", "chr1", "1", call(&["C", "A"], CallCoding::Dna)).unwrap();
-    assert_eq!(s.id.as_str(), "chr1:1");
-    assert_eq!(genotypes(&Dataset::from_snps([s]).unwrap()), ["AC"]);
+    let marker = locus("invalid marker", "chr1", "1", call(&["C", "A"], CallCoding::Dna)).unwrap();
+
+    assert_eq!(marker.id.as_str(), "chr1:1");
+    assert_eq!(genotypes(&Dataset::from_snps([marker]).unwrap()), ["AC"]);
 }
 
 #[test]
@@ -94,7 +115,7 @@ fn schema_errors_duplicates_and_strict_mode() {
         ("chr=1,pos=2,ab=3", "1;2;BA", "AB"),
         ("chr=1,pos=2,a1=3,a2=4", "1;2;G;A", "AG"),
     ] {
-        let d = read(
+        let dataset = read(
             text,
             InputFormat::Table,
             ImportOptions {
@@ -104,7 +125,7 @@ fn schema_errors_duplicates_and_strict_mode() {
             },
         )
         .unwrap();
-        assert_eq!(genotypes(&d), [wanted]);
+        assert_eq!(genotypes(&dataset), [wanted]);
     }
     assert!(
         read(
@@ -130,20 +151,22 @@ fn schema_errors_duplicates_and_strict_mode() {
 #[test]
 fn ambiguous_and_out_of_range_samples_never_fall_back_to_the_first() {
     let text = "chr,pos,gt,sample\n1,1,AA,A\n1,2,CC,B\n1,3,TT,B\n1,4,GT\n";
+
     assert!(table(text).is_err());
     let selected =
         |sample| read(text, InputFormat::Table, ImportOptions { sample, ..Default::default() });
     for sample in
         [SampleSelection::Index(2.try_into().unwrap()), SampleSelection::Name("B".parse().unwrap())]
     {
-        let d = selected(sample).unwrap();
-        assert_eq!(genotypes(&d), ["CC", "TT"]);
-        assert_eq!(d.stats().malformed, 1);
+        let dataset = selected(sample).unwrap();
+        assert_eq!(genotypes(&dataset), ["CC", "TT"]);
+        assert_eq!(dataset.stats().malformed, 1);
     }
     assert!(selected(SampleSelection::Index(3.try_into().unwrap())).is_err());
     assert!(SampleSelection::Single.choose(&[]).is_err());
     let ids: Vec<SampleId> = ["F:one", "G:one", "F:two"].map(|s| s.parse().unwrap()).to_vec();
     let by_name = |name: &str| SampleSelection::Name(name.parse().unwrap()).choose(&ids);
+
     assert_eq!(by_name("two").unwrap(), 2);
     assert!(by_name("one").is_err());
     assert!(
@@ -160,6 +183,7 @@ fn ambiguous_and_out_of_range_samples_never_fall_back_to_the_first() {
 }
 
 const VCF: &str = "##fileformat=VCFv4.2\n##reference=hg19\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tA";
+
 #[test]
 fn vcf_qc_classifies_invalid_calls_and_keeps_equal_quality_boundaries() {
     let mut text = format!("{VCF}\n# note\n\n");
@@ -189,7 +213,7 @@ fn vcf_qc_classifies_invalid_calls_and_keeps_equal_quality_boundaries() {
         ));
     }
     text.push_str("short\trow\n");
-    let d = read(
+    let dataset = read(
         &text,
         InputFormat::Vcf,
         ImportOptions {
@@ -199,17 +223,19 @@ fn vcf_qc_classifies_invalid_calls_and_keeps_equal_quality_boundaries() {
         },
     )
     .unwrap();
-    assert_eq!(genotypes(&d), ["AG", "GG"]);
-    assert_eq!(d.src().assembly, Assembly::GRCh37);
-    let s = d.stats();
+
+    assert_eq!(genotypes(&dataset), ["AG", "GG"]);
+    assert_eq!(dataset.src().assembly, Assembly::GRCh37);
+    let stats = dataset.stats();
+
     assert_eq!(
         (
-            s.filtered,
-            s.reference_blocks,
-            s.missing_calls,
-            s.haploid_or_polyploid,
-            s.non_snps,
-            s.malformed
+            stats.filtered,
+            stats.reference_blocks,
+            stats.missing_calls,
+            stats.haploid_or_polyploid,
+            stats.non_snps,
+            stats.malformed
         ),
         (4, 2, 2, 1, 2, 3)
     );
@@ -226,9 +252,10 @@ fn vcf_headers_and_sample_counts_must_agree() {
     }
     let row = "1\t1\t.\tA\tC\t.\tPASS\t.\tGT\t0/1";
     let data = table(&format!("{VCF}\n{row}")).unwrap();
+
     assert_eq!(genotypes(&data), ["AC"]);
     assert_eq!(data.src().format, InputFormat::Vcf);
-    let d = read(
+    let dataset = read(
         &format!("{VCF}\tB\n{row}\t1/1"),
         InputFormat::Vcf,
         ImportOptions {
@@ -237,7 +264,8 @@ fn vcf_headers_and_sample_counts_must_agree() {
         },
     )
     .unwrap();
-    assert_eq!(genotypes(&d), ["CC"]);
+
+    assert_eq!(genotypes(&dataset), ["CC"]);
 }
 #[test]
 fn coordinate_and_unit_limits_do_not_wrap() {
@@ -257,7 +285,7 @@ fn coordinate_and_unit_limits_do_not_wrap() {
     assert!(Position::try_from(0).is_err());
     assert!("4294967296".parse::<Position>().is_err());
     assert_eq!(u32::from(u32::MAX.to_string().parse::<Position>().unwrap()), u32::MAX);
-    assert_eq!(SnpDensity::from_kilobases(NonZeroU64::MIN).unwrap().get(), 1000);
+    assert_eq!(SnpDensity::from_kilobases(NonZeroU64::MIN).unwrap().get(), 1_000);
     assert!(SnpDensity::from_kilobases(NonZeroU64::MAX).is_err());
     assert!(InputByteLimit::try_from(0).is_err());
     assert_eq!(BasePairCount::from(0).to_string(), "0");
@@ -284,18 +312,20 @@ fn metadata_aliases_and_conflicts_are_distinguished() {
 fn bare_vcf_header_and_filter_override() {
     let header = "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tA";
     let row = "1\t1\trs1\tA\tT\t.\tPASS\t.\tGT\t0/1";
+
     assert_eq!(genotypes(&table(&format!("{header}\n{row}")).unwrap()), ["AT"]);
     assert!(
         read(&header.replace("FORMAT", "VALUE"), InputFormat::Vcf, Default::default()).is_err()
     );
     let text = format!("\n{header}\n1\t8\trs1\tA\tT\t.\tlow\t.\tGT:FT\t0/1:fail");
-    let d = read(
+    let dataset = read(
         &text,
         InputFormat::Vcf,
         ImportOptions { include_filtered: true, ..Default::default() },
     )
     .unwrap();
-    assert_eq!(genotypes(&d), ["AT"]);
+
+    assert_eq!(genotypes(&dataset), ["AT"]);
     assert_eq!(read(&text, InputFormat::Vcf, Default::default()).unwrap().stats().filtered, 1);
 }
 
@@ -308,15 +338,15 @@ fn single_sample_selection_and_strict_missing_calls() {
     for sample in
         [SampleSelection::Index(1.try_into().unwrap()), SampleSelection::Name("A".parse().unwrap())]
     {
-        let d = select(sample).unwrap();
-        assert_eq!(genotypes(&d), ["AC"]);
-        assert_eq!(d.stats().missing_calls, 1);
+        let dataset = select(sample).unwrap();
+        assert_eq!(genotypes(&dataset), ["AC"]);
+        assert_eq!(dataset.stats().missing_calls, 1);
     }
     assert!(select(SampleSelection::Index(2.try_into().unwrap())).is_err());
     for bad in ["rs1 X 12 AT", "rs1 3 0 AT", "rs1 3 3"] {
         assert!(table(bad).is_err());
     }
-    let d = read(
+    let dataset = read(
         "a,b\n1,2,AC",
         InputFormat::Table,
         ImportOptions {
@@ -326,7 +356,8 @@ fn single_sample_selection_and_strict_missing_calls() {
         },
     )
     .unwrap();
-    assert_eq!(genotypes(&d), ["AC"]);
+
+    assert_eq!(genotypes(&dataset), ["AC"]);
     assert_eq!(genotypes(&table("chr pos iupac\n1 2 Z\n1 3 R").unwrap()), ["AG"]);
 }
 
@@ -339,7 +370,6 @@ fn oversized_inputs_fail_before_decoding() {
 
 #[test]
 fn unicode_identifiers_preserve_script_and_disallow_control_characters() {
-    use dna_roh_core::model::MarkerId;
     for id in ["東京", "مصر", "Київ", "São_Paulo", "বাংলা"] {
         let padded = format!("\u{2003}{id}\u{a0}");
         assert_eq!(String::from(padded.parse::<SampleId>().unwrap()), id);

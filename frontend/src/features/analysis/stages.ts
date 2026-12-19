@@ -1,5 +1,7 @@
 import contract from '../../../../contracts/analysis-stages.json';
-export const STAGES = contract.map(s => s.label);
+
+export const STAGES = contract.map((stage) => stage.label);
+
 export const JSON_STAGES = [
   'Read analysis JSON report',
   'Validate report schema',
@@ -7,5 +9,5 @@ export const JSON_STAGES = [
   'Check segment length sum',
   'Check genotype counts',
   'Check denominator',
-  'Prepare visual report'
+  'Prepare visual report',
 ];

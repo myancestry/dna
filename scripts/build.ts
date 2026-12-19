@@ -6,9 +6,14 @@ import { wasmArtifact, wasmBindgen, wasmManifest, wasmTarget } from './rust.ts';
 import { stage, stagePlink } from './stage-plink.ts';
 
 const vite = resolve('node_modules/vite/bin/vite.js');
-const run = (command: string, args: string[]) => execFileSync(command, args, { stdio: 'inherit' });
-function rust(profile: 'debug' | 'release') {
+
+const run = (command: string, args: string[]): void => {
+  execFileSync(command, args, { stdio: 'inherit' });
+};
+
+function rust(profile: 'debug' | 'release'): void {
   const bindgen = wasmBindgen();
+
   const output = execFileSync(
     'cargo',
     [
@@ -20,24 +25,45 @@ function rust(profile: 'debug' | 'release') {
       '--target',
       wasmTarget,
       '--message-format=json-render-diagnostics',
-      ...(profile === 'release' ? ['--release'] : [])
+      ...(profile === 'release' ? ['--release'] : []),
     ],
-    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 16 * 1024 * 1024 }
+    {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'inherit'],
+      maxBuffer: 16 * 1024 * 1024,
+    },
   );
+
   const wasm = wasmArtifact(output);
-  stage('rust', directory => {
-    run(bindgen, ['--target', 'web', '--out-dir', directory, '--out-name', codecName, wasm]);
+
+  stage('rust', (directory) => {
+    run(bindgen, [
+      '--target',
+      'web',
+      '--out-dir',
+      directory,
+      '--out-name',
+      codecName,
+      wasm,
+    ]);
+
     writeFileSync(resolve(directory, '.build-stamp'), String(Date.now()));
   });
 }
 
-function development() {
+function development(): void {
   stagePlink();
   rust('debug');
-  const server = spawn(process.execPath, [vite, ...process.argv.slice(3)], { stdio: 'inherit' });
+
+  const server = spawn(process.execPath, [vite, ...process.argv.slice(3)], {
+    stdio: 'inherit',
+  });
+
   let timer: NodeJS.Timeout | undefined;
-  const rebuild = () => {
+
+  const rebuild = (): void => {
     clearTimeout(timer);
+
     timer = setTimeout(() => {
       try {
         rust('debug');
@@ -46,24 +72,39 @@ function development() {
       }
     }, 300);
   };
-  const sources = ['backend', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml'];
-  const watchers = sources.map(path => watch(path, { recursive: path === 'backend' }, rebuild));
-  const close = () => {
+
+  const sources = [
+    'backend',
+    'Cargo.toml',
+    'Cargo.lock',
+    'rust-toolchain.toml',
+  ];
+
+  const watchers = sources.map((path) =>
+    watch(path, { recursive: path === 'backend' }, rebuild),
+  );
+
+  const close = (): void => {
     clearTimeout(timer);
+
     for (const watcher of watchers) {
       watcher.close();
     }
+
     if (!server.killed) {
       server.kill();
     }
   };
+
   process.once('SIGINT', close);
   process.once('SIGTERM', close);
-  server.once('exit', code => {
+
+  server.once('exit', (code) => {
     close();
     process.exitCode = code ?? 0;
   });
-  server.once('error', error => {
+
+  server.once('error', (error) => {
     close();
     throw error;
   });
@@ -82,5 +123,5 @@ switch (process.argv[2]) {
     rust('release');
     break;
   default:
-    throw Error('Unknown build mode');
+    throw new Error('Unknown build mode');
 }

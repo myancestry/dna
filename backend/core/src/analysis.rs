@@ -5,7 +5,7 @@ use sha2::{Digest, Sha256};
 
 use crate::{
     Error, Result,
-    model::*,
+    model::{Autosome, Dataset, ImportStats, Position, Source},
     units::{BasePairCount, BasePairLength, SnpDensity},
 };
 
@@ -65,14 +65,18 @@ impl RohSegment {
         if end < start {
             return Err(Error::InvalidInput("ROH endpoint precedes its start".into()));
         }
+
         Ok(Self { chromosome, start, end, marker_count })
     }
+
     pub fn start(&self) -> Position {
         self.start
     }
+
     pub fn end(&self) -> Position {
         self.end
     }
+
     pub fn length_bp(&self) -> BasePairLength {
         BasePairLength::try_from(u64::from(self.end.get() - self.start.get()) + 1)
             .expect("validated inclusive interval")
@@ -82,10 +86,12 @@ impl RohSegment {
 #[derive(Clone, Copy, Debug, Serialize)]
 #[serde(transparent)]
 pub struct Fraction(f64);
+
 impl Fraction {
     pub fn value(self) -> f64 {
         self.0
     }
+
     pub fn percent(self) -> f64 {
         self.0 * 100.0
     }
@@ -111,33 +117,43 @@ impl Analysis {
     pub fn src(&self) -> &Source {
         &self.src
     }
+
     pub fn import(&self) -> &ImportStats {
         &self.import
     }
+
     pub fn method(&self) -> Method {
         self.method
     }
+
     pub fn config(&self) -> &RohConfig {
         &self.config
     }
+
     pub fn homozygous_snps(&self) -> usize {
         self.homozygous_snps
     }
+
     pub fn heterozygous_snps(&self) -> usize {
         self.heterozygous_snps
     }
+
     pub fn denominator(&self) -> Denominator {
         self.denominator
     }
+
     pub fn denominator_bp(&self) -> BasePairLength {
         self.denominator_bp
     }
+
     pub fn total_roh_bp(&self) -> BasePairCount {
         self.total_roh_bp
     }
+
     pub fn f_roh(&self) -> Fraction {
         self.f_roh
     }
+
     pub fn segments(&self) -> &[RohSegment] {
         &self.segments
     }
@@ -152,29 +168,37 @@ pub fn summarize(
     if dataset.snps().is_empty() {
         return Err(Error::NoUsableCalls);
     }
+
     let segments: Vec<RohSegment> = union(segments);
+
     let total_roh_bp: u64 = segments.iter().try_fold(0_u64, |sum, segment| {
         sum.checked_add(segment.length_bp().get()).ok_or(Error::Overflow)
     })?;
+
     let denominator_bp: BasePairLength = match denominator {
         Denominator::ObservedSpan => observed_span(dataset)?,
-        Denominator::Provided(val) => val,
+        Denominator::Provided(value) => value,
     };
+
     if total_roh_bp > denominator_bp.get() {
         return Err(Error::InvalidInput(
             "ROH length exceeds the denominator; check coordinates and denominator".into(),
         ));
     }
+
     let homozygous_snps: usize =
         dataset.snps().iter().filter(|snp| snp.genotype.is_homozygous()).count();
 
     let mut panel = Sha256::new();
+
     for snp in dataset.snps() {
         panel.update([snp.chromosome.get()]);
         panel.update(snp.position.get().to_be_bytes());
     }
+
     let marker_panel_sha256 =
         panel.finalize().iter().map(|byte| format!("{byte:02x}")).collect::<String>();
+
     Ok(Analysis {
         src: dataset.src().clone(),
         import: dataset.stats().clone(),
@@ -193,21 +217,26 @@ pub fn summarize(
 
 fn observed_span(dataset: &Dataset) -> Result<BasePairLength> {
     let mut ranges = BTreeMap::<Autosome, (Position, Position)>::new();
+
     for snp in dataset.snps() {
         ranges
             .entry(snp.chromosome)
             .and_modify(|range| range.1 = snp.position)
             .or_insert((snp.position, snp.position));
     }
+
     let total: u64 = ranges.values().try_fold(0_u64, |sum, (start, end)| {
         sum.checked_add(u64::from(end.get() - start.get()) + 1).ok_or(Error::Overflow)
     })?;
+
     total.try_into()
 }
 
 fn union(mut segments: Vec<RohSegment>) -> Vec<RohSegment> {
     segments.sort_by_key(|segment| (segment.chromosome, segment.start));
+
     let mut merged: Vec<RohSegment> = Vec::new();
+
     for segment in segments {
         if let Some(last) = merged
             .last_mut()
@@ -219,5 +248,6 @@ fn union(mut segments: Vec<RohSegment>) -> Vec<RohSegment> {
             merged.push(segment);
         }
     }
+
     merged
 }

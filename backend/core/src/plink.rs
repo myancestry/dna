@@ -5,14 +5,17 @@ use crate::{
     analysis::{Analysis, Denominator, RohConfig, RohSegment, summarize},
     model::{Autosome, Dataset, Position},
 };
+
 pub const FAM: &str = "DNA SAMPLE 0 0 0 -9\n";
+
 fn kb(bp: u64) -> String {
-    format!("{}.{:03}", bp / 1000, bp % 1000)
+    format!("{}.{:03}", bp / 1_000, bp % 1_000)
 }
 
 pub fn bed_bim(dataset: &Dataset) -> (Vec<u8>, String) {
     let mut bed = vec![0x6c, 0x1b, 1];
     let mut bim = String::new();
+
     for snp in dataset.snps() {
         writeln!(
             bim,
@@ -20,10 +23,13 @@ pub fn bed_bim(dataset: &Dataset) -> (Vec<u8>, String) {
             snp.chromosome, snp.chromosome, snp.position, snp.position
         )
         .expect("String write");
-        bed.push(if snp.genotype.is_homozygous() { 0 } else { 2 });
+
+        bed.push(crate::bed::bed_code(snp.genotype.is_homozygous()));
     }
+
     (bed, bim)
 }
+
 pub fn args(config: &RohConfig) -> Vec<String> {
     [
         "--bfile",
@@ -58,50 +64,70 @@ pub fn args(config: &RohConfig) -> Vec<String> {
         "roh",
     ]
     .iter()
-    .map(|s| s.to_string())
+    .map(|arg| arg.to_string())
     .collect()
 }
 
 pub fn parse_hom(dataset: &Dataset, text: &str) -> Result<Vec<RohSegment>> {
     let invalid = || Error::InvalidInput("Invalid PLINK 2 ROH report".into());
-    let mut lines = text.lines().filter(|l| !l.trim().is_empty());
+
+    let mut lines = text.lines().filter(|line| !line.trim().is_empty());
+
     let header: Vec<_> = lines
         .next()
         .ok_or_else(invalid)?
         .split_whitespace()
-        .map(|s| s.trim_start_matches('#'))
+        .map(|column| column.trim_start_matches('#'))
         .collect();
-    let idx = |name: &str| header.iter().position(|&s| s == name).ok_or_else(invalid);
-    let (a, b, iid) = (idx("ID1")?, idx("ID2")?, idx("IID")?);
-    let n = header.iter().position(|&s| s == "NSNP");
+
+    let column_index =
+        |name: &str| header.iter().position(|&column| column == name).ok_or_else(invalid);
+
+    let start_index = column_index("ID1")?;
+    let end_index = column_index("ID2")?;
+    let iid_index = column_index("IID")?;
+    let count_index = header.iter().position(|&column| column == "NSNP");
+
     let marker = |id: &str| -> Result<(Autosome, Position, usize)> {
-        let (c, pos) =
-            id.strip_prefix("chr").and_then(|s| s.split_once(':')).ok_or_else(invalid)?;
-        let chromosome: Autosome = c.parse()?;
-        let position: Position = pos.parse()?;
+        let (chromosome, position) =
+            id.strip_prefix("chr").and_then(|value| value.split_once(':')).ok_or_else(invalid)?;
+
+        let chromosome: Autosome = chromosome.parse()?;
+        let position: Position = position.parse()?;
+
         let index = dataset
             .snps()
-            .binary_search_by_key(&(chromosome, position), |s| (s.chromosome, s.position))
+            .binary_search_by_key(&(chromosome, position), |snp| (snp.chromosome, snp.position))
             .map_err(|_| invalid())?;
+
         Ok((chromosome, position, index))
     };
+
     let mut result = Vec::new();
+
     for line in lines {
         let row: Vec<_> = line.split_whitespace().collect();
-        if row.len() != header.len() || row[iid] != "SAMPLE" {
+
+        if row.len() != header.len() || row[iid_index] != "SAMPLE" {
             return Err(invalid());
         }
-        let (chr, start, first) = marker(row[a])?;
-        let (end_chr, end, last) = marker(row[b])?;
-        if chr != end_chr || last < first {
+
+        let (chromosome, start, first) = marker(row[start_index])?;
+        let (end_chromosome, end, last) = marker(row[end_index])?;
+
+        if chromosome != end_chromosome || last < first {
             return Err(invalid());
         }
+
         let count = NonZeroUsize::new(last - first + 1).ok_or_else(invalid)?;
-        if n.is_some_and(|i| row[i].parse::<usize>().ok() != Some(count.get())) {
+
+        if count_index.is_some_and(|index| row[index].parse::<usize>().ok() != Some(count.get())) {
             return Err(invalid());
         }
-        result.push(RohSegment::new(chr, start, end, Some(count))?);
+
+        result.push(RohSegment::new(chromosome, start, end, Some(count))?);
     }
+
     Ok(result)
 }
 

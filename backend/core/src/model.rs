@@ -9,13 +9,16 @@ macro_rules! identifier {
         #[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize, Deserialize)]
         #[serde(try_from = "String", into = "String")]
         pub struct $name(Box<str>);
+
         impl $name {
             pub fn as_str(&self) -> &str {
                 &self.0
             }
         }
+
         impl TryFrom<String> for $name {
             type Error = Error;
+
             fn try_from(value: String) -> Result<Self> {
                 let text = value.trim();
                 if text.is_empty() || !($valid)(text) {
@@ -24,17 +27,21 @@ macro_rules! identifier {
                 Ok(Self(text.into()))
             }
         }
+
         impl FromStr for $name {
             type Err = Error;
+
             fn from_str(value: &str) -> Result<Self> {
                 value.to_owned().try_into()
             }
         }
+
         impl From<$name> for String {
             fn from(value: $name) -> Self {
                 value.0.into()
             }
         }
+
         impl fmt::Display for $name {
             fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
                 f.write_str(self.as_str())
@@ -43,10 +50,10 @@ macro_rules! identifier {
     };
 }
 
-identifier!(MarkerId, "marker identifier", |s: &str| !s
+identifier!(MarkerId, "marker identifier", |text: &str| !text
     .chars()
-    .any(|c| c.is_whitespace() || c.is_control()));
-identifier!(SampleId, "sample identifier", |s: &str| !s.chars().any(char::is_control));
+    .any(|character| character.is_whitespace() || character.is_control()));
+identifier!(SampleId, "sample identifier", |text: &str| !text.chars().any(char::is_control));
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize, Deserialize)]
 #[serde(try_from = "u8", into = "u8")]
@@ -57,8 +64,10 @@ impl Autosome {
         self.0
     }
 }
+
 impl TryFrom<u8> for Autosome {
     type Error = Error;
+
     fn try_from(val: u8) -> Result<Self> {
         if (1..=22).contains(&val) {
             Ok(Self(val))
@@ -67,23 +76,28 @@ impl TryFrom<u8> for Autosome {
         }
     }
 }
+
 impl From<Autosome> for u8 {
     fn from(val: Autosome) -> Self {
         val.0
     }
 }
+
 impl FromStr for Autosome {
     type Err = Error;
+
     fn from_str(val: &str) -> Result<Self> {
         let txt = val.trim().trim_matches('"').to_ascii_uppercase();
         let txt = txt.strip_prefix("CHR").unwrap_or(&txt);
         let txt = txt.strip_prefix("NC_").unwrap_or(txt).split('.').next().unwrap_or(txt);
+
         txt.parse::<u8>()
             .ok()
             .and_then(|v| Self::try_from(v).ok())
             .ok_or_else(|| Error::InvalidValue { kind: "autosome", value: val.into() })
     }
 }
+
 impl fmt::Display for Autosome {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         self.0.fmt(f)
@@ -111,6 +125,7 @@ impl Base {
         }
     }
 }
+
 impl fmt::Display for Base {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "{self:?}")
@@ -134,6 +149,7 @@ pub enum NumericAllele {
     #[serde(rename = "4")]
     Four,
 }
+
 impl NumericAllele {
     pub fn parse(val: &str) -> Option<Self> {
         match val {
@@ -144,6 +160,7 @@ impl NumericAllele {
             _ => None,
         }
     }
+
     pub fn label(self) -> &'static str {
         match self {
             Self::One => "1",
@@ -190,6 +207,7 @@ impl Genotype {
             }
         }
     }
+
     pub fn is_homozygous(self) -> bool {
         match self {
             Self::Dna(pair) => pair[0] == pair[1],
@@ -198,6 +216,7 @@ impl Genotype {
         }
     }
 }
+
 impl fmt::Display for Genotype {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
@@ -247,6 +266,7 @@ pub enum Assembly {
 
 impl FromStr for Assembly {
     type Err = Error;
+
     fn from_str(val: &str) -> Result<Self> {
         match val.to_ascii_lowercase().as_str() {
             "unknown" | "auto" => Ok(Self::Unknown),
@@ -271,8 +291,12 @@ impl Assembly {
         if lbl.starts_with("#chrom\t") {
             return Ok(());
         }
-        let txt: String =
-            line.to_ascii_lowercase().chars().filter(|c| c.is_ascii_alphanumeric()).collect();
+        let txt: String = line
+            .to_ascii_lowercase()
+            .chars()
+            .filter(|character| character.is_ascii_alphanumeric())
+            .collect();
+
         let obs: Assembly = if txt.contains("grch38")
             || txt.contains("hg38")
             || txt.contains("build38")
@@ -369,17 +393,22 @@ impl Dataset {
     pub fn snps(&self) -> &[Snp] {
         &self.snps
     }
+
     pub fn src(&self) -> &Source {
         &self.source
     }
+
     pub fn stats(&self) -> &ImportStats {
         &self.stats
     }
+
     pub fn from_snps(snps: impl IntoIterator<Item = Snp>) -> Result<Self> {
         let mut builder = DatasetBuilder::new(Source::default(), false);
+
         for snp in snps {
             builder.push(Ok(snp))?;
         }
+
         Ok(builder.finish())
     }
 }
@@ -395,8 +424,10 @@ impl DatasetBuilder {
     pub fn new(source: Source, strict: bool) -> Self {
         Self { source, stats: ImportStats::default(), loci: BTreeMap::new(), strict }
     }
+
     pub fn push(&mut self, snp: std::result::Result<Snp, Rejection>) -> Result<()> {
         self.stats.records_seen += 1;
+
         let mut snp: Snp = match snp {
             Ok(snp) => snp,
             Err(reason) => {
@@ -419,8 +450,10 @@ impl DatasetBuilder {
                 return Ok(());
             }
         };
+
         snp.genotype = snp.genotype.canonical();
         let key = (snp.chromosome, snp.position);
+
         match self.loci.entry(key) {
             std::collections::btree_map::Entry::Vacant(entry) => {
                 entry.insert(Some(snp));
@@ -435,14 +468,20 @@ impl DatasetBuilder {
         }
         Ok(())
     }
+
     pub fn finish(mut self) -> Dataset {
         let snps: Vec<_> = self.loci.into_values().flatten().collect();
         self.stats.accepted_snps = snps.len() as u64;
         self.stats.encoded_calls =
-            snps.iter().filter(|s| !matches!(s.genotype, Genotype::Dna(_))).count() as u64;
+            snps.iter().filter(|snp| !matches!(snp.genotype, Genotype::Dna(_))).count() as u64;
+
         if self.stats.encoded_calls > 0 {
-            self.source.notes.push("Assay/numeric labels are preserved as labels; only their zygosity is used, and nucleotide identities are not inferred.".into());
+            self.source.notes.push(
+                "Assay/numeric labels are preserved as labels; only their zygosity is used, and nucleotide identities are not inferred."
+                    .into(),
+            );
         }
+
         Dataset { source: self.source, stats: self.stats, snps }
     }
 }

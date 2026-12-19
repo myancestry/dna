@@ -45,7 +45,22 @@ jobs:
       - name: Verify
         run: npm run verify
 
-      - name: Upload coverage
+      - name: Generate Cov
+        run: |
+          mkdir -p dist/badges
+          for layer in frontend backend; do
+            read -r lines branches < <(jq -r --arg layer "$layer" \
+              '.[$layer] | [.lines.percent, .branches.percent] | @tsv' \
+              coverage/summary.json)
+            message=$(printf "%.2f%% lines | %.2f%% branches" "$lines" "$branches")
+            curl -fsSG https://img.shields.io/static/v1 \
+              --data-urlencode "label=$layer coverage" \
+              --data-urlencode "message=$message" \
+              --data-urlencode "color=blue" \
+              -o "dist/badges/$layer.svg"
+          done
+
+      - name: Upload Cov
         uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -59,7 +74,6 @@ jobs:
         run: |
           test -f dist/index.html
           test -f node_modules/plink-wasm/package.json
-          cp -R badges dist/
           git archive --format=tar.gz --output=dist/mydna-source.tar.gz HEAD
 
       - name: Upload
